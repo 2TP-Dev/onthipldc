@@ -1,0 +1,2149 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#8B1E24" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Ôn Thi PLĐC" />
+  <title>Ôn Thi Pháp Luật Đại Cương — Thuộc Từng Chữ</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/png" href="./icon-192.png" />
+  <link rel="apple-touch-icon" href="./icon-192.png" />
+  <style>
+    :root {
+      --primary: #8B1E24;
+      --primary-dark: #681318;
+      --primary-soft: #F9EBEB;
+      --gold: #C8961E;
+      --gold-soft: #FEF7E0;
+      --bg: #FDFBF7;
+      --card: #FFFFFF;
+      --text: #1F242B;
+      --muted: #5C6672;
+      --border: #E5DFD5;
+      --ok: #15803D;
+      --ok-bg: #DCFCE7;
+      --err: #B91C1C;
+      --err-bg: #FEE2E2;
+      --warn: #B45309;
+      --warn-bg: #FEF3C7;
+      --blue: #1D4ED8;
+      --blue-bg: #DBEAFE;
+      --shadow: 0 4px 16px rgba(139, 30, 36, 0.08);
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      padding-bottom: 84px;
+    }
+
+    #confettiCanvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 9999;
+    }
+
+    #inAppBanner {
+      display: none;
+      background: #FEF3C7;
+      color: #78350F;
+      border-bottom: 2px solid #F59E0B;
+      padding: 10px 14px;
+      font-size: 13.5px;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+    #inAppBanner .banner-row {
+      max-width: 900px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    #inAppBanner button {
+      background: #B45309;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 7px 12px;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+      color: #fff;
+      padding: 14px 16px 16px;
+      box-shadow: 0 4px 14px rgba(104, 19, 24, 0.22);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+    .header-inner { max-width: 960px; margin: 0 auto; }
+    .header-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand-badge {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: rgba(255,255,255,0.14);
+      border: 1.5px solid #F5D061;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      flex-shrink: 0;
+    }
+    .brand h1 { margin: 0; font-size: 17px; font-weight: 800; letter-spacing: 0.2px; }
+    .brand p { margin: 1px 0 0; font-size: 12px; color: #FDE68A; opacity: 0.95; }
+    .header-actions { display: flex; gap: 8px; align-items: center; }
+    .icon-btn {
+      background: rgba(255,255,255,0.15);
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.28);
+      border-radius: 10px;
+      padding: 7px 11px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .icon-btn:active { transform: scale(0.96); }
+    .icon-btn.gold-btn { background: #F5D061; color: #4A1115; border-color: #F5D061; }
+
+    .stats-bar { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
+    .stat-pill {
+      background: rgba(255,255,255,0.13);
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 999px;
+      padding: 4px 11px;
+      font-size: 12.5px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    main { max-width: 960px; margin: 16px auto 0; padding: 0 14px; }
+
+    /* 4 main tabs — không còn để Ghép câu & Gõ tự luận song song */
+    .nav-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      background: #fff;
+      padding: 6px;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+    }
+    .nav-tab {
+      border: none;
+      background: transparent;
+      border-radius: 12px;
+      padding: 10px 6px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--muted);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      transition: all 0.18s;
+    }
+    .nav-tab span.ico { font-size: 19px; line-height: 1; }
+    .nav-tab.active {
+      background: var(--primary);
+      color: #fff;
+      box-shadow: 0 3px 10px rgba(139, 30, 36, 0.25);
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+    }
+    .section-title {
+      margin: 0 0 8px;
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .subtitle { margin: 0 0 14px; font-size: 13.5px; color: var(--muted); }
+
+    .chip-row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+    .chip {
+      border: 1.5px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      border-radius: 999px;
+      padding: 7px 13px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .chip.active { background: var(--primary-soft); border-color: var(--primary); color: var(--primary); }
+    .chip.mastered { border-color: var(--ok); background: var(--ok-bg); color: var(--ok); }
+
+    /* Mode Switcher inside Luyện Khái Niệm */
+    .mode-switcher {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 7px;
+      background: #FAF7F2;
+      padding: 6px;
+      border-radius: 14px;
+      border: 1.5px solid var(--border);
+      margin-bottom: 14px;
+    }
+    .mode-pill {
+      border: 1.5px solid transparent;
+      background: transparent;
+      border-radius: 10px;
+      padding: 9px 6px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--muted);
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.15s;
+    }
+    .mode-pill.active {
+      background: #fff;
+      border-color: var(--primary);
+      color: var(--primary);
+      box-shadow: 0 2px 6px rgba(139, 30, 36, 0.1);
+    }
+
+    /* Accent toggle strip */
+    .accent-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      background: #F0FDF4;
+      border: 1.5px solid #86EFAC;
+      border-radius: 12px;
+      padding: 8px 12px;
+      margin-bottom: 12px;
+      font-size: 13.5px;
+      color: #14532D;
+    }
+    .accent-bar.strict {
+      background: #FEF2F2;
+      border-color: #FCA5A5;
+      color: #7F1D1D;
+    }
+    .accent-toggle-btn {
+      border: none;
+      border-radius: 8px;
+      padding: 6px 11px;
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+      background: #15803D;
+      color: #fff;
+    }
+    .accent-bar.strict .accent-toggle-btn { background: #B91C1C; }
+
+    .btn {
+      border: none;
+      border-radius: 12px;
+      padding: 11px 16px;
+      font-size: 14.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.1s, opacity 0.15s;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-gold { background: var(--gold); color: #fff; }
+    .btn-ok { background: var(--ok); color: #fff; }
+    .btn-outline { background: #fff; color: var(--text); border: 1.5px solid var(--border); }
+    .btn-soft { background: var(--primary-soft); color: var(--primary); }
+    .btn-sm { padding: 8px 12px; font-size: 13px; border-radius: 10px; }
+    .btn-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+
+    .progress-wrap {
+      background: #EFEAE1;
+      height: 9px;
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 10px 0 14px;
+    }
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--primary), var(--gold));
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+
+    .concept-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--gold-soft);
+      color: #8A6108;
+      border: 1px solid #F3D98B;
+    }
+    .tag.law { background: #FEE2E2; color: #991B1B; border-color: #FCA5A5; }
+    .tag.done { background: var(--ok-bg); color: var(--ok); border-color: #86EFAC; }
+    .mnemonic-box {
+      background: var(--gold-soft);
+      border-left: 4px solid var(--gold);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 13.5px;
+      margin-bottom: 14px;
+      color: #5E4306;
+    }
+
+    /* Builder chunks */
+    .builder-zone {
+      min-height: 92px;
+      border: 2px dashed #D5C8B8;
+      border-radius: 14px;
+      padding: 12px;
+      background: #FAF7F2;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-content: flex-start;
+      margin-bottom: 14px;
+    }
+    .builder-zone.correct { border-color: var(--ok); background: #F0FDF4; }
+    .builder-zone.wrong { border-color: var(--err); background: #FEF2F2; }
+    .pool-zone {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 12px;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+    }
+    .chunk-btn {
+      border: 1.5px solid #D9CFC2;
+      background: #fff;
+      color: var(--text);
+      padding: 9px 13px;
+      border-radius: 11px;
+      font-size: 14.5px;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.04);
+      transition: all 0.14s;
+      text-align: left;
+    }
+    .chunk-btn:hover { border-color: var(--primary); }
+    .chunk-btn.used { opacity: 0.32; pointer-events: none; background: #EFECE7; }
+    .chunk-btn.placed { background: var(--primary-soft); border-color: var(--primary); color: var(--primary-dark); }
+    .chunk-btn.placed.is-ok { background: var(--ok-bg); border-color: var(--ok); color: var(--ok); }
+    .chunk-btn.placed.is-bad { background: var(--err-bg); border-color: var(--err); color: var(--err); }
+
+    /* Typing UI */
+    .cloze-box {
+      background: #FAF7F2;
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      font-size: 15.5px;
+      line-height: 2.2;
+    }
+    .cloze-input {
+      font-size: 16px;
+      padding: 4px 8px;
+      border: 1.5px solid var(--primary);
+      border-radius: 8px;
+      background: #fff;
+      color: var(--text);
+      font-weight: 700;
+      min-width: 90px;
+      max-width: 100%;
+      margin: 0 3px;
+    }
+    .cloze-input.ok { border-color: var(--ok); background: var(--ok-bg); color: var(--ok); }
+    .cloze-input.bad { border-color: var(--err); background: var(--err-bg); color: var(--err); }
+
+    .first-letter-box {
+      background: #F4F7FF;
+      border: 1.5px solid #BFDBFE;
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 14.5px;
+      color: #1E3A8A;
+      margin-bottom: 12px;
+      line-height: 1.75;
+      word-spacing: 4px;
+    }
+    textarea.essay-input {
+      width: 100%;
+      min-height: 135px;
+      padding: 13px;
+      border: 2px solid #D9CFC2;
+      border-radius: 14px;
+      font-size: 16px;
+      font-family: inherit;
+      line-height: 1.6;
+      resize: vertical;
+      background: #fff;
+      color: var(--text);
+    }
+    textarea.essay-input:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(139, 30, 36, 0.12);
+    }
+
+    .diff-box {
+      margin-top: 14px;
+      padding: 14px;
+      border-radius: 14px;
+      border: 1.5px solid var(--border);
+      background: #fff;
+      line-height: 1.9;
+      font-size: 15px;
+    }
+    .w-ok { background: var(--ok-bg); color: #14532D; padding: 2px 5px; border-radius: 6px; margin: 0 2px; display: inline-block; }
+    .w-del { background: var(--err-bg); color: #991B1B; text-decoration: line-through; padding: 2px 5px; border-radius: 6px; margin: 0 2px; display: inline-block; }
+    .w-miss { background: var(--warn-bg); color: #92400E; border: 1px dashed #D97706; padding: 2px 6px; border-radius: 6px; margin: 0 2px; font-weight: 800; display: inline-block; }
+
+    /* Org Chart */
+    .org-root {
+      background: #2E5AAC;
+      color: #fff;
+      text-align: center;
+      font-weight: 800;
+      padding: 14px 16px;
+      border-radius: 12px;
+      font-size: 14.5px;
+      letter-spacing: 0.3px;
+      margin-bottom: 14px;
+      box-shadow: 0 4px 10px rgba(46, 90, 172, 0.25);
+    }
+    .org-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .org-col {
+      background: #F4F7FD;
+      border: 1.5px solid #C7D8F5;
+      border-radius: 14px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .org-head {
+      background: #3B6CC4;
+      color: #fff;
+      padding: 10px 8px;
+      border-radius: 10px;
+      font-weight: 800;
+      font-size: 13px;
+      text-align: center;
+      min-height: 54px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .org-slot {
+      background: #fff;
+      border: 2px dashed #93B4E8;
+      border-radius: 10px;
+      padding: 10px 8px;
+      min-height: 52px;
+      font-size: 13px;
+      font-weight: 700;
+      text-align: center;
+      color: var(--muted);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.15s;
+    }
+    .org-slot.selected { border-color: var(--primary); background: var(--primary-soft); color: var(--primary); border-style: solid; }
+    .org-slot.filled { border-style: solid; border-color: #3B6CC4; background: #EFF6FF; color: #1E3A8A; }
+    .org-slot.ok { border-color: var(--ok); background: var(--ok-bg); color: var(--ok); }
+    .org-slot.bad { border-color: var(--err); background: var(--err-bg); color: var(--err); }
+    .org-head.slot-mode { background: #fff; color: var(--muted); border: 2px dashed #3B6CC4; cursor: pointer; }
+    .org-head.slot-mode.selected { border-color: var(--primary); background: var(--primary-soft); color: var(--primary); border-style: solid; }
+    .org-head.slot-mode.filled { background: #3B6CC4; color: #fff; border-style: solid; }
+    .org-head.slot-mode.ok { background: var(--ok); color: #fff; border-color: var(--ok); border-style: solid; }
+    .org-head.slot-mode.bad { background: var(--err); color: #fff; border-color: var(--err); border-style: solid; }
+
+    /* Quiz */
+    .quiz-option {
+      width: 100%;
+      text-align: left;
+      background: #fff;
+      border: 1.5px solid var(--border);
+      border-radius: 13px;
+      padding: 13px 14px;
+      margin-bottom: 10px;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text);
+      cursor: pointer;
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      transition: all 0.14s;
+    }
+    .quiz-option:hover { border-color: var(--primary); background: #FFFDFB; }
+    .quiz-option .opt-key {
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-weight: 800;
+      font-size: 13px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+    .quiz-option.correct { border-color: var(--ok); background: var(--ok-bg); color: #14532D; }
+    .quiz-option.correct .opt-key { background: var(--ok); color: #fff; }
+    .quiz-option.wrong { border-color: var(--err); background: var(--err-bg); color: #7F1D1D; }
+    .quiz-option.wrong .opt-key { background: var(--err); color: #fff; }
+    .quiz-option:disabled { cursor: default; }
+
+    .explain-box {
+      margin-top: 12px;
+      padding: 13px 14px;
+      border-radius: 12px;
+      font-size: 14px;
+      line-height: 1.6;
+      background: #F8FAFC;
+      border-left: 4px solid var(--primary);
+    }
+    .explain-box.ok { background: #F0FDF4; border-left-color: var(--ok); }
+    .explain-box.bad { background: #FEF2F2; border-left-color: var(--err); }
+
+    .timer-badge { font-weight: 800; font-size: 13px; padding: 4px 10px; border-radius: 999px; background: var(--blue-bg); color: var(--blue); }
+    .timer-badge.urgent { background: var(--err-bg); color: var(--err); }
+
+    /* Handbook */
+    .hide-kw .kw { background: #334155; color: transparent; border-radius: 6px; padding: 1px 6px; cursor: pointer; user-select: none; transition: all 0.18s; }
+    .hide-kw .kw.revealed { background: var(--gold-soft); color: #8B1E24; font-weight: 800; }
+    .kw { background: var(--gold-soft); color: var(--primary); font-weight: 700; padding: 1px 4px; border-radius: 5px; }
+    .handbook-item { border: 1px solid var(--border); border-radius: 14px; padding: 14px 16px; margin-bottom: 12px; background: #fff; }
+    .handbook-item h3 { margin: 0 0 8px; font-size: 15.5px; color: var(--primary); }
+    .handbook-table { width: 100%; border-collapse: collapse; font-size: 13.5px; margin-top: 8px; }
+    .handbook-table th, .handbook-table td { border: 1px solid var(--border); padding: 8px 10px; text-align: left; vertical-align: top; }
+    .handbook-table th { background: var(--primary-soft); color: var(--primary-dark); font-weight: 800; }
+
+    /* Modals */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      z-index: 200;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-box {
+      background: #fff;
+      border-radius: 20px;
+      max-width: 440px;
+      width: 100%;
+      padding: 20px;
+      box-shadow: 0 20px 45px rgba(0,0,0,0.25);
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+    .modal-box h3 { margin: 0 0 12px; color: var(--primary); font-size: 18px; }
+    .setting-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
+      gap: 12px;
+    }
+    .setting-row:last-of-type { border-bottom: none; }
+    .setting-row label { font-weight: 700; font-size: 14.5px; }
+    .setting-row select { font-size: 15px; padding: 6px 10px; border-radius: 8px; border: 1.5px solid var(--border); }
+
+    #toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #1F2937;
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s;
+      z-index: 999;
+      text-align: center;
+      max-width: 90vw;
+    }
+    #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    @media (max-width: 600px) {
+      .nav-tab { font-size: 11.5px; padding: 8px 4px; }
+      .mode-switcher { grid-template-columns: repeat(2, 1fr); }
+      .brand h1 { font-size: 15.5px; }
+      .card { padding: 14px; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="confettiCanvas"></canvas>
+
+  <div id="inAppBanner">
+    <div class="banner-row">
+      <span>⚠️ Bạn đang mở trong Zalo/Messenger. Hãy mở bằng <strong>Safari (iPhone)</strong> hoặc <strong>Chrome (Android)</strong> để cài App & lưu điểm!</span>
+      <button type="button" onclick="copyCurrentLink()">📋 Copy link</button>
+    </div>
+  </div>
+
+  <header>
+    <div class="header-inner">
+      <div class="header-top">
+        <div class="brand">
+          <div class="brand-badge">⚖️</div>
+          <div>
+            <h1>Pháp Luật Đại Cương</h1>
+            <p>ĐH Bạc Liêu • Thuộc Từng Chữ & Điều Luật</p>
+          </div>
+        </div>
+        <div class="header-actions">
+          <button type="button" class="icon-btn" id="soundQuickBtn" onclick="toggleQuickSound()">🔊</button>
+          <button type="button" class="icon-btn gold-btn" id="installBtn" onclick="handleInstallClick()">📲 Cài App</button>
+          <button type="button" class="icon-btn" onclick="openSettings()">⚙️ Cài đặt</button>
+        </div>
+      </div>
+      <div class="stats-bar">
+        <div class="stat-pill">⭐ <span id="xpVal">0</span> XP</div>
+        <div class="stat-pill">🔥 Combo: <span id="comboVal">0</span></div>
+        <div class="stat-pill">🎯 Thuộc chuẩn: <span id="masteredVal">0</span>/<span id="totalConceptVal">16</span></div>
+        <div class="stat-pill">📌 Kho câu sai: <span id="wrongCountVal">0</span></div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <nav class="nav-tabs" aria-label="Khu vực ôn thi">
+      <button type="button" class="nav-tab active" data-tab="learn" onclick="switchTab('learn')">
+        <span class="ico">🎯</span><span>Luyện Khái Niệm</span>
+      </button>
+      <button type="button" class="nav-tab" data-tab="diagram" onclick="switchTab('diagram')">
+        <span class="ico">🏛️</span><span>Sơ đồ BMNN</span>
+      </button>
+      <button type="button" class="nav-tab" data-tab="quiz" onclick="switchTab('quiz')">
+        <span class="ico">⚖️</span><span>Bài tập & Thi</span>
+      </button>
+      <button type="button" class="nav-tab" data-tab="handbook" onclick="switchTab('handbook')">
+        <span class="ico">📖</span><span>Sổ tay</span>
+      </button>
+    </nav>
+
+    <!-- TAB 1: LUYỆN KHÁI NIỆM HỢP NHẤT (CHUYỂN DẠNG NGAY TRÊN CÙNG 1 CÂU) -->
+    <section id="tab-learn" class="tab-panel">
+      <div class="card">
+        <h2 class="section-title">🎯 Luyện Khái Niệm & Điều Luật</h2>
+        <p class="subtitle">Chọn 1 khái niệm rồi chuyển qua lại giữa <strong>Ghép câu</strong> và <strong>Gõ tự luận (không cần dấu)</strong> ngay tại chỗ — không cần nhảy tab!</p>
+
+        <div class="chip-row" id="conceptList"></div>
+
+        <!-- Thanh chuyển dạng chơi cho chính khái niệm đang mở -->
+        <div class="mode-switcher" role="tablist">
+          <button type="button" class="mode-pill active" id="mPill_builder" onclick="setLearnMode('builder')">🧩 Ghép câu</button>
+          <button type="button" class="mode-pill" id="mPill_cloze" onclick="setLearnMode('cloze')">1️⃣ Điền từ khóa</button>
+          <button type="button" class="mode-pill" id="mPill_first" onclick="setLearnMode('first')">2️⃣ Chữ cái đầu</button>
+          <button type="button" class="mode-pill" id="mPill_blank" onclick="setLearnMode('blank')">3️⃣ Gõ trắng 100%</button>
+        </div>
+
+        <div class="concept-meta">
+          <strong id="cTitle" style="font-size:16px;"></strong>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;" id="cTags"></div>
+        </div>
+
+        <div class="mnemonic-box" id="cMnemonic"></div>
+
+        <!-- Thanh bật/tắt gõ không cần dấu (chỉ hiện ở các dạng gõ tự luận) -->
+        <div class="accent-bar" id="accentBar" style="display:none;">
+          <span id="accentLabel">⚡ <strong>Chế độ gõ không cần dấu đang BẬT</strong> — bạn gõ không dấu (vd: <em>nha nuoc la...</em>) vẫn chấm đúng từng chữ!</span>
+          <button type="button" class="accent-toggle-btn" id="accentToggleBtn" onclick="toggleIgnoreAccents()">Đổi sang bắt buộc dấu</button>
+        </div>
+
+        <div id="learnWorkspace"></div>
+        <div id="learnFeedback"></div>
+        <div class="btn-row" id="learnActions"></div>
+      </div>
+    </section>
+
+    <!-- TAB 2: SƠ ĐỒ BỘ MÁY NHÀ NƯỚC -->
+    <section id="tab-diagram" class="tab-panel" style="display:none;">
+      <div class="card">
+        <h2 class="section-title">🏛️ Sơ Đồ Bộ Máy Nhà Nước CHXHCN Việt Nam</h2>
+        <p class="subtitle">Bám sát 100% sơ đồ hình bạn gửi kèm + 5 Thiết chế cơ bản (Câu 4). Chọn 1 vòng chơi bên dưới để ghép trực tiếp lên sơ đồ!</p>
+
+        <div class="chip-row">
+          <button type="button" class="chip active" id="diagMode1" onclick="setDiagramMode('organs')">Vòng 1: Ghép 9 Cơ quan trực thuộc</button>
+          <button type="button" class="chip" id="diagMode2" onclick="setDiagramMode('systems')">Vòng 2: Ghép 5 Hệ thống cơ quan</button>
+          <button type="button" class="chip" id="diagMode3" onclick="setDiagramMode('institutions')">Vòng 3: Ghép 5 Thiết chế cơ bản</button>
+        </div>
+
+        <div class="mnemonic-box">
+          🧠 <strong>Mẹo nhớ 5 nhánh ngang từ trái sang phải:</strong> <strong>Quyền — Nguyên — Quản — Xét — Kiểm</strong> (Quyền lực → Nguyên thủ → Quản lý/Hành chính → Xét xử → Kiểm soát).
+        </div>
+
+        <div id="diagramBoard"></div>
+        <div id="diagramPool" class="pool-zone" style="margin-top:12px;"></div>
+        <div id="diagramFeedback"></div>
+
+        <div class="btn-row">
+          <button type="button" class="btn btn-primary" onclick="checkDiagram()">✅ Chấm sơ đồ</button>
+          <button type="button" class="btn btn-gold" onclick="showDiagramSolution()">👁️ Hiện sơ đồ chuẩn</button>
+          <button type="button" class="btn btn-outline" onclick="resetDiagram()">🔄 Xếp lại</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: BÀI TẬP & THI THỬ -->
+    <section id="tab-quiz" class="tab-panel" style="display:none;">
+      <div class="card">
+        <h2 class="section-title">⚖️ Luyện Bài Tập, Điều Luật & Thi Thử</h2>
+        <p class="subtitle">Bao gồm toàn bộ 8 câu đề cương, bảng điều luật tham nhũng, 3 câu Quy phạm pháp luật và tình huống Nguyễn Chí C (Bài tập về nhà).</p>
+
+        <div class="chip-row" id="quizCategoryRow"></div>
+
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+          <span style="font-size:13.5px;font-weight:800;color:var(--muted);" id="quizCounter">Câu 1/10</span>
+          <span class="timer-badge" id="timerBadge" style="display:none;">⏱️ 30s</span>
+        </div>
+        <div class="progress-wrap"><div class="progress-fill" id="quizProgress" style="width:0%"></div></div>
+
+        <div id="quizBody"></div>
+      </div>
+    </section>
+
+    <!-- TAB 4: SỔ TAY NHẨM THUỘC -->
+    <section id="tab-handbook" class="tab-panel" style="display:none;">
+      <div class="card">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px;">
+          <div>
+            <h2 class="section-title" style="margin:0;">📖 Sổ Tay Nhẩm Thuộc & Bài Giải</h2>
+            <p class="subtitle" style="margin:4px 0 0;">Bật chế độ che từ khóa rồi chạm vào từng ô tối để tự kiểm tra trí nhớ cực nhanh!</p>
+          </div>
+          <button type="button" class="btn btn-primary btn-sm" id="toggleHideBtn" onclick="toggleHandbookHide()">🙈 Che từ khóa</button>
+        </div>
+        <div id="handbookContent"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal Cài Đặt -->
+  <div class="modal-backdrop" id="settingsModal" onclick="if(event.target===this) closeSettings()">
+    <div class="modal-box">
+      <h3>⚙️ Cài đặt ôn thi</h3>
+      <div class="setting-row">
+        <label for="optIgnoreAccents">⚡ Gõ tự luận không cần dấu</label>
+        <input type="checkbox" id="optIgnoreAccents" onchange="saveSettings()" style="width:20px;height:20px;" />
+      </div>
+      <div class="setting-row">
+        <label for="optSound">🔊 Âm thanh đúng / sai</label>
+        <input type="checkbox" id="optSound" onchange="saveSettings()" style="width:20px;height:20px;" />
+      </div>
+      <div class="setting-row">
+        <label for="optTimer">⏱️ Đếm ngược mỗi câu trắc nghiệm</label>
+        <select id="optTimer" onchange="saveSettings()">
+          <option value="0">Tắt (0 giây)</option>
+          <option value="30">30 giây</option>
+          <option value="60">60 giây</option>
+        </select>
+      </div>
+      <div class="setting-row">
+        <label for="optAutoNext">⏭️ Tự chuyển câu khi làm đúng</label>
+        <input type="checkbox" id="optAutoNext" onchange="saveSettings()" style="width:20px;height:20px;" />
+      </div>
+      <div class="setting-row">
+        <label>🗑️ Xóa toàn bộ điểm & tiến độ</label>
+        <button type="button" class="btn btn-outline btn-sm" style="color:var(--err);border-color:#FCA5A5;" onclick="resetAllProgress()">Xóa điểm</button>
+      </div>
+      <div class="btn-row" style="justify-content:flex-end;">
+        <button type="button" class="btn btn-primary" onclick="closeSettings()">Đóng</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Cài App -->
+  <div class="modal-backdrop" id="installModal" onclick="if(event.target===this) closeInstallModal()">
+    <div class="modal-box">
+      <h3>📲 Cài App Ôn Thi PLĐC về máy</h3>
+      <p style="font-size:14px;color:var(--muted);margin-top:0;">Cài xong bạn có thể mở học offline 100% không cần mạng ngay trên màn hình chính!</p>
+      <div style="background:#FAF7F2;border-radius:12px;padding:12px;font-size:14px;margin-bottom:10px;">
+        <strong>🍎 Trên iPhone (Safari):</strong><br/>
+        1. Mở trang này bằng trình duyệt <strong>Safari</strong>.<br/>
+        2. Bấm nút <strong>Chia sẻ (mũi tên lên ⬆️)</strong> ở thanh dưới cùng.<br/>
+        3. Chọn <strong>"Thêm vào MH chính" (Add to Home Screen)</strong> → Bấm <strong>Thêm</strong>.
+      </div>
+      <div style="background:#F0FDF4;border-radius:12px;padding:12px;font-size:14px;">
+        <strong>🤖 Trên Android (Chrome):</strong><br/>
+        1. Mở bằng <strong>Google Chrome</strong>.<br/>
+        2. Bấm dấu <strong>3 chấm (⋮)</strong> góc trên phải → Chọn <strong>"Cài đặt ứng dụng"</strong> hoặc <strong>"Thêm vào màn hình chính"</strong>.
+      </div>
+      <div class="btn-row" style="justify-content:flex-end;">
+        <button type="button" class="btn btn-primary" onclick="closeInstallModal()">Đã hiểu</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast"></div>
+
+  <script>
+    const STORAGE_KEY = 'pldc_on_thi_progress_v1';
+
+    const CONCEPTS = [
+      {
+        id: 'kn1',
+        short: 'Câu 1: KN Nhà nước',
+        title: 'Câu 1: Khái niệm Nhà nước',
+        isLaw: true,
+        mnemonic: 'Nhớ 4 nhịp: (1) Tổ chức đặc biệt của quyền lực chính trị → (2) Bộ máy chuyên cưỡng chế & quản lý đặc biệt → (3) Duy trì trật tự xã hội → (4) Bảo vệ địa vị giai cấp thống trị.',
+        exact: 'Nhà nước là một tổ chức đặc biệt của quyền lực chính trị, một bộ máy chuyên làm nhiệm vụ cưỡng chế và thực hiện chức năng quản lý đặc biệt nhằm duy trì trật tự xã hội, thực hiện mục đích bảo vệ địa vị của giai cấp thống trị trong xã hội.',
+        chunks: [
+          'Nhà nước là một tổ chức đặc biệt',
+          'của quyền lực chính trị,',
+          'một bộ máy chuyên làm nhiệm vụ cưỡng chế',
+          'và thực hiện chức năng quản lý đặc biệt',
+          'nhằm duy trì trật tự xã hội,',
+          'thực hiện mục đích bảo vệ địa vị',
+          'của giai cấp thống trị trong xã hội.'
+        ],
+        keywords: ['tổ chức đặc biệt', 'quyền lực chính trị', 'cưỡng chế', 'quản lý đặc biệt', 'trật tự xã hội', 'giai cấp thống trị']
+      },
+      {
+        id: 'kn2',
+        short: 'Câu 2: KN Chức năng NN',
+        title: 'Câu 2: Khái niệm Chức năng của Nhà nước',
+        isLaw: true,
+        mnemonic: 'Nhớ nguồn "Theo Từ điển Luật học" + "phương hướng hoạt động chủ yếu" + 3 yếu tố: bản chất, vai trò sứ mệnh xã hội, mục tiêu.',
+        exact: 'Theo Từ điển Luật học, chức năng của nhà nước là phương hướng hoạt động chủ yếu của nhà nước thể hiện bản chất, vai trò sứ mệnh xã hội và mục tiêu của nhà nước.',
+        chunks: [
+          'Theo Từ điển Luật học,',
+          'chức năng của nhà nước là',
+          'phương hướng hoạt động chủ yếu của nhà nước',
+          'thể hiện bản chất,',
+          'vai trò sứ mệnh xã hội',
+          'và mục tiêu của nhà nước.'
+        ],
+        keywords: ['Từ điển Luật học', 'phương hướng hoạt động chủ yếu', 'bản chất', 'vai trò sứ mệnh xã hội', 'mục tiêu']
+      },
+      {
+        id: 'kn3',
+        short: 'Câu 2: CN Đối nội',
+        title: 'Câu 2: Chức năng Đối nội của Nhà nước',
+        isLaw: false,
+        mnemonic: 'Giải quyết vấn đề nội bộ (chính trị, kinh tế, văn hóa, giáo dục, KHCN) + xử lý quan hệ giữa Nhà nước với công dân, cá nhân, tổ chức trong lãnh thổ.',
+        exact: 'Thể hiện ở những hoạt động của Nhà nước nhằm giải quyết vấn đề trong nội bộ đất nước, chủ yếu trên các mặt chính trị, kinh tế, văn hóa, giáo dục, khoa học công nghệ và xử lý các mối quan hệ giữa: Nhà nước với công dân, cá nhân, tổ chức hoạt động trên phạm vi lãnh thổ của nhà nước.',
+        chunks: [
+          'Thể hiện ở những hoạt động của Nhà nước',
+          'nhằm giải quyết vấn đề trong nội bộ đất nước,',
+          'chủ yếu trên các mặt chính trị, kinh tế, văn hóa, giáo dục, khoa học công nghệ',
+          'và xử lý các mối quan hệ giữa:',
+          'Nhà nước với công dân, cá nhân, tổ chức',
+          'hoạt động trên phạm vi lãnh thổ của nhà nước.'
+        ],
+        keywords: ['nội bộ đất nước', 'chính trị, kinh tế, văn hóa, giáo dục, khoa học công nghệ', 'công dân, cá nhân, tổ chức', 'phạm vi lãnh thổ']
+      },
+      {
+        id: 'kn4',
+        short: 'Câu 2: CN Đối ngoại',
+        title: 'Câu 2: Chức năng Đối ngoại của Nhà nước',
+        isLaw: false,
+        mnemonic: 'Quan hệ ngoài phạm vi (quốc gia, dân tộc khác, tổ chức quốc tế & khu vực) → 4 mục tiêu: an toàn lãnh thổ, chống xâm lấn, thiết lập bang giao, hợp tác cùng phát triển.',
+        exact: 'Thể hiện ở những hoạt động của Nhà nước trong các mối quan hệ với các chủ thể ngoài phạm vi tác động của nhà nước gồm: các quốc gia, dân tộc khác, các tổ chức quốc tế và khu vực. Nhằm đảm bảo an toàn lãnh thổ quốc gia, chống xâm lấn từ bên ngoài, thiết lập bang giao, hợp tác cùng phát triển.',
+        chunks: [
+          'Thể hiện ở những hoạt động của Nhà nước',
+          'trong các mối quan hệ với các chủ thể ngoài phạm vi tác động của nhà nước',
+          'gồm: các quốc gia, dân tộc khác,',
+          'các tổ chức quốc tế và khu vực.',
+          'Nhằm đảm bảo an toàn lãnh thổ quốc gia,',
+          'chống xâm lấn từ bên ngoài,',
+          'thiết lập bang giao, hợp tác cùng phát triển.'
+        ],
+        keywords: ['ngoài phạm vi tác động', 'quốc gia, dân tộc khác', 'tổ chức quốc tế và khu vực', 'an toàn lãnh thổ quốc gia', 'thiết lập bang giao']
+      },
+      {
+        id: 'kn5',
+        short: 'Câu 3: KN Hình thức NN',
+        title: 'Câu 3: Khái niệm Hình thức Nhà nước',
+        isLaw: true,
+        mnemonic: 'Chỉ 2 thứ: (1) cách thức tổ chức cơ quan NN + (2) phương pháp thực thi quyền lực NN → Thể hiện ở 3 khía cạnh: Chính thể — Cấu trúc — Chế độ chính trị.',
+        exact: 'Hình thức Nhà nước là khái niệm chung để chỉ cách thức tổ chức các cơ quan Nhà nước và phương pháp thực thi quyền lực Nhà nước, thể hiện ở ba khía cạnh: hình thức chính thể của Nhà nước, hình thức cấu trúc của Nhà nước và chế độ chính trị.',
+        chunks: [
+          'Hình thức Nhà nước là khái niệm chung',
+          'để chỉ cách thức tổ chức các cơ quan Nhà nước',
+          'và phương pháp thực thi quyền lực Nhà nước,',
+          'thể hiện ở ba khía cạnh:',
+          'hình thức chính thể của Nhà nước,',
+          'hình thức cấu trúc của Nhà nước',
+          'và chế độ chính trị.'
+        ],
+        keywords: ['cách thức tổ chức', 'phương pháp thực thi quyền lực', 'ba khía cạnh', 'hình thức chính thể', 'hình thức cấu trúc', 'chế độ chính trị']
+      },
+      {
+        id: 'kn6',
+        short: 'Câu 3: Hình thức NN VN',
+        title: 'Câu 3: Hình thức Nhà nước CHXHCN Việt Nam (kèm Điều 4 HP 2013)',
+        isLaw: true,
+        mnemonic: 'Chính thể: Cộng hòa đại nghị | Cấu trúc: Nhà nước đơn nhất | Chế độ chính trị: Dân chủ XHCN (Đảng lãnh đạo theo Điều 4 Hiến pháp 2013).',
+        exact: 'Hình thức chính thể: Cộng hòa đại nghị. Hình thức cấu trúc: Nhà nước đơn nhất. Chế độ chính trị: Dân chủ xã hội chủ nghĩa, đặt dưới sự lãnh đạo toàn diện của Đảng Cộng sản Việt Nam (theo Điều 4 Hiến pháp 2013).',
+        chunks: [
+          'Hình thức chính thể: Cộng hòa đại nghị.',
+          'Hình thức cấu trúc: Nhà nước đơn nhất.',
+          'Chế độ chính trị: Dân chủ xã hội chủ nghĩa,',
+          'đặt dưới sự lãnh đạo toàn diện',
+          'của Đảng Cộng sản Việt Nam',
+          '(theo Điều 4 Hiến pháp 2013).'
+        ],
+        keywords: ['Cộng hòa đại nghị', 'Nhà nước đơn nhất', 'Dân chủ xã hội chủ nghĩa', 'Đảng Cộng sản Việt Nam', 'Điều 4 Hiến pháp 2013']
+      },
+      {
+        id: 'kn7',
+        short: 'Câu 4: KN Bộ máy NN',
+        title: 'Câu 4: Khái niệm Bộ máy nhà nước',
+        isLaw: true,
+        mnemonic: 'Tổng thể cơ quan NN từ TW → địa phương + hợp thành hệ thống tổ chức + hoạt động theo nguyên tắc thống nhất + tạo cơ chế đồng bộ → thực hiện nhiệm vụ, chức năng.',
+        exact: 'Bộ máy nhà nước là tổng thể các cơ quan nhà nước từ trung ương đến địa phương hợp thành hệ thống tổ chức, hoạt động theo nguyên tắc thống nhất, tạo thành cơ chế đồng bộ nhằm thực hiện nhiệm vụ, chức năng của nhà nước.',
+        chunks: [
+          'Bộ máy nhà nước là tổng thể các cơ quan nhà nước',
+          'từ trung ương đến địa phương',
+          'hợp thành hệ thống tổ chức,',
+          'hoạt động theo nguyên tắc thống nhất,',
+          'tạo thành cơ chế đồng bộ',
+          'nhằm thực hiện nhiệm vụ, chức năng của nhà nước.'
+        ],
+        keywords: ['tổng thể các cơ quan nhà nước', 'trung ương đến địa phương', 'nguyên tắc thống nhất', 'cơ chế đồng bộ', 'nhiệm vụ, chức năng']
+      },
+      {
+        id: 'kn8',
+        short: 'Câu 7: KN Tham nhũng ⭐',
+        title: 'Câu 7: Khái niệm Tham nhũng (K1 Đ3 Luật PCTN 2018, SĐBS 2025)',
+        isLaw: true,
+        mnemonic: '⚠️ CỰC QUAN TRỌNG: Nhớ đúng từng chữ Luật định: "người có chức vụ, quyền hạn" + "lợi dụng chức vụ, quyền hạn đó" + "vì vụ lợi" + "(khoản 1 điều 3 luật Phòng chống tham nhũng 2018, sửa đổi bổ sung 2025)".',
+        exact: 'Tham nhũng là hành vi của người có chức vụ, quyền hạn đã lợi dụng chức vụ, quyền hạn đó vì vụ lợi (khoản 1 điều 3 luật Phòng chống tham nhũng 2018, sửa đổi bổ sung 2025).',
+        chunks: [
+          'Tham nhũng là hành vi của',
+          'người có chức vụ, quyền hạn',
+          'đã lợi dụng chức vụ, quyền hạn đó',
+          'vì vụ lợi',
+          '(khoản 1 điều 3',
+          'luật Phòng chống tham nhũng 2018,',
+          'sửa đổi bổ sung 2025).'
+        ],
+        keywords: ['người có chức vụ, quyền hạn', 'lợi dụng chức vụ, quyền hạn đó', 'vì vụ lợi', 'khoản 1 điều 3', 'Phòng chống tham nhũng 2018', 'sửa đổi bổ sung 2025']
+      },
+      {
+        id: 'kn9',
+        short: 'Câu 1: 5 Đặc trưng NN',
+        title: 'Câu 1: 5 Đặc trưng cơ bản của Nhà nước',
+        isLaw: false,
+        mnemonic: 'Mẹo 5 chữ cái Q-L-C-P-T: Quyền lực công cộng — Lãnh thổ — Chủ quyền quốc gia — Pháp luật — Thuế bắt buộc.',
+        exact: 'Nhà nước đại diện cho xã hội thực hiện quyền lực công cộng có khả năng áp đặt chung cho mọi chủ thể trong xã hội; Nhà nước thực hiện phân chia cư dân theo lãnh thổ để quản lý; Nhà nước có chủ quyền quốc gia; Nhà nước ban hành pháp luật để quản lý xã hội; Nhà nước thực hiện các khoản thuế bắt buộc.',
+        chunks: [
+          'Nhà nước đại diện cho xã hội thực hiện quyền lực công cộng có khả năng áp đặt chung cho mọi chủ thể trong xã hội;',
+          'Nhà nước thực hiện phân chia cư dân theo lãnh thổ để quản lý;',
+          'Nhà nước có chủ quyền quốc gia;',
+          'Nhà nước ban hành pháp luật để quản lý xã hội;',
+          'Nhà nước thực hiện các khoản thuế bắt buộc.'
+        ],
+        keywords: ['quyền lực công cộng', 'phân chia cư dân theo lãnh thổ', 'chủ quyền quốc gia', 'ban hành pháp luật', 'khoản thuế bắt buộc']
+      },
+      {
+        id: 'kn10',
+        short: 'Câu 8a: Tính phổ quát',
+        title: 'Câu 8a: Quyền con người — Tính phổ quát',
+        isLaw: true,
+        mnemonic: 'Bẩm sinh + tất cả mọi người trên thế giới + không phân biệt 7 yếu tố (quốc tịch, giới tính, nguồn gốc dân tộc, sắc tộc, tôn giáo, địa vị xã hội, ngôn ngữ).',
+        exact: 'Yếu tố bẩm sinh thuộc về tất cả mọi người trên thế giới, không phân biệt quốc tịch, giới tính, nguồn gốc dân tộc, sắc tộc, tôn giáo, địa vị xã hội hay ngôn ngữ.',
+        chunks: [
+          'Yếu tố bẩm sinh thuộc về',
+          'tất cả mọi người trên thế giới,',
+          'không phân biệt quốc tịch, giới tính,',
+          'nguồn gốc dân tộc, sắc tộc,',
+          'tôn giáo, địa vị xã hội hay ngôn ngữ.'
+        ],
+        keywords: ['bẩm sinh', 'tất cả mọi người trên thế giới', 'quốc tịch, giới tính', 'nguồn gốc dân tộc, sắc tộc', 'tôn giáo, địa vị xã hội hay ngôn ngữ']
+      },
+      {
+        id: 'kn11',
+        short: 'Câu 8a: Không chuyển nhượng',
+        title: 'Câu 8a: Quyền con người — Tính không thể chuyển nhượng',
+        isLaw: true,
+        mnemonic: 'Không thể bị tước bỏ hay từ bỏ — ngoại lệ duy nhất: tình huống cụ thể + đúng thủ tục do luật định.',
+        exact: 'Không thể bị tước bỏ hay từ bỏ, trừ những tình huống cụ thể và theo đúng thủ tục do luật định.',
+        chunks: [
+          'Không thể bị tước bỏ',
+          'hay từ bỏ,',
+          'trừ những tình huống cụ thể',
+          'và theo đúng thủ tục do luật định.'
+        ],
+        keywords: ['tước bỏ', 'từ bỏ', 'tình huống cụ thể', 'đúng thủ tục do luật định']
+      },
+      {
+        id: 'kn12',
+        short: 'Câu 8a: Không phân chia',
+        title: 'Câu 8a: Quyền con người — Tính không thể phân chia',
+        isLaw: true,
+        mnemonic: 'Tầm quan trọng như nhau — không quyền nào "cao hơn" hay "quan trọng hơn" quyền nào.',
+        exact: 'Tất cả Quyền con người đều có tầm quan trọng như nhau, không có quyền nào được coi là cao hơn hay quan trọng hơn quyền nào.',
+        chunks: [
+          'Tất cả Quyền con người',
+          'đều có tầm quan trọng như nhau,',
+          'không có quyền nào được coi là',
+          'cao hơn hay quan trọng hơn quyền nào.'
+        ],
+        keywords: ['tầm quan trọng như nhau', 'cao hơn', 'quan trọng hơn']
+      },
+      {
+        id: 'kn13',
+        short: 'Câu 8a: Liên hệ & phụ thuộc',
+        title: 'Câu 8a: Quyền con người — Tính liên hệ và phụ thuộc',
+        isLaw: true,
+        mnemonic: '2 chiều đối lập: Thực hiện thành công 1 quyền → thúc đẩy quyền khác | Vi phạm 1 quyền → ảnh hưởng tiêu cực đến quyền còn lại.',
+        exact: 'Việc thực hiện thành công 1 quyền sẽ thúc đẩy thực hiện các quyền khác, ngược lại việc vi phạm 1 quyền cũng sẽ ảnh hưởng tiêu cực đến quyền còn lại.',
+        chunks: [
+          'Việc thực hiện thành công 1 quyền',
+          'sẽ thúc đẩy thực hiện các quyền khác,',
+          'ngược lại việc vi phạm 1 quyền',
+          'cũng sẽ ảnh hưởng tiêu cực đến quyền còn lại.'
+        ],
+        keywords: ['thực hiện thành công 1 quyền', 'thúc đẩy', 'vi phạm 1 quyền', 'ảnh hưởng tiêu cực']
+      },
+      {
+        id: 'kn14',
+        short: 'Câu 8b: NV Tôn trọng',
+        title: 'Câu 8b: Cấp độ 1 — Nghĩa vụ Tôn trọng',
+        isLaw: true,
+        mnemonic: 'Từ khóa vàng: "Tự kiềm chế" → không tùy tiện tước bỏ, hạn chế hoặc can thiệp trái pháp luật.',
+        exact: 'Nghĩa vụ tôn trọng: Tự kiềm chế để không tùy tiện tước bỏ, hạn chế hoặc can thiệp trái pháp luật vào việc hưởng thụ quyền con người của người khác.',
+        chunks: [
+          'Nghĩa vụ tôn trọng:',
+          'Tự kiềm chế để không tùy tiện',
+          'tước bỏ, hạn chế hoặc can thiệp trái pháp luật',
+          'vào việc hưởng thụ quyền con người của người khác.'
+        ],
+        keywords: ['Tự kiềm chế', 'tước bỏ, hạn chế', 'can thiệp trái pháp luật', 'hưởng thụ quyền con người']
+      },
+      {
+        id: 'kn15',
+        short: 'Câu 8b: NV Bảo vệ',
+        title: 'Câu 8b: Cấp độ 2 — Nghĩa vụ Bảo vệ',
+        isLaw: true,
+        mnemonic: '3 động từ: Phòng ngừa — Ngăn chặn — Xử lý kịp thời + thủ phạm là "bên thứ ba".',
+        exact: 'Nghĩa vụ bảo vệ: Phòng ngừa, ngăn chặn và xử lý kịp thời các hành vi xâm phạm quyền con người do bên thứ ba gây ra.',
+        chunks: [
+          'Nghĩa vụ bảo vệ:',
+          'Phòng ngừa, ngăn chặn và xử lý kịp thời',
+          'các hành vi xâm phạm quyền con người',
+          'do bên thứ ba gây ra.'
+        ],
+        keywords: ['Phòng ngừa, ngăn chặn', 'xử lý kịp thời', 'xâm phạm quyền con người', 'bên thứ ba']
+      },
+      {
+        id: 'kn16',
+        short: 'Câu 8b: NV Thực hiện',
+        title: 'Câu 8b: Cấp độ 3 — Nghĩa vụ Thực hiện',
+        isLaw: true,
+        mnemonic: 'Chủ động thực hiện biện pháp tích cực → tạo điều kiện, hỗ trợ và bảo đảm → thụ hưởng đầy đủ trên thực tế.',
+        exact: 'Nghĩa vụ thực hiện: đòi hỏi chủ thể có trách nhiệm phải chủ động thực hiện các biện pháp tích cực để tạo điều kiện, hỗ trợ và bảo đảm cho mọi người thực sự được thụ hưởng đầy đủ các quyền con người trên thực tế.',
+        chunks: [
+          'Nghĩa vụ thực hiện:',
+          'đòi hỏi chủ thể có trách nhiệm',
+          'phải chủ động thực hiện các biện pháp tích cực',
+          'để tạo điều kiện, hỗ trợ và bảo đảm',
+          'cho mọi người thực sự được thụ hưởng đầy đủ',
+          'các quyền con người trên thực tế.'
+        ],
+        keywords: ['chủ động thực hiện', 'biện pháp tích cực', 'tạo điều kiện, hỗ trợ và bảo đảm', 'thụ hưởng đầy đủ', 'trên thực tế']
+      }
+    ];
+
+    const ORG_BRANCHES = [
+      { id: 'b1', system: 'Hệ thống cơ quan quyền lực Nhà nước', organs: ['Trung ương: Quốc hội', 'Địa phương: HĐND các cấp'] },
+      { id: 'b2', system: 'Nguyên thủ quốc gia', organs: ['Chủ tịch nước'] },
+      { id: 'b3', system: 'Hệ thống các cơ quan quản lý Nhà nước (hành chính)', organs: ['Trung ương: Chính phủ', 'Địa phương: UBND (Sở, Phòng ban)'] },
+      { id: 'b4', system: 'Hệ thống cơ quan xét xử', organs: ['TAND (tối cao, tỉnh, khu vực)', 'TAQS (Trung ương, quân khu, khu vực)'] },
+      { id: 'b5', system: 'Hệ thống cơ quan kiểm soát', note: '(Sơ đồ ghi "kiểm soát", chuẩn luật là "kiểm sát")', organs: ['VKSND (tối cao, tỉnh, khu vực)', 'VKSQK (Trung ương, quân khu, khu vực)'] }
+    ];
+
+    const INSTITUTIONS = [
+      { name: 'Nguyên thủ quốc gia', desc: 'Người đứng đầu nhà nước, thay mặt cho đất nước về vấn đề đối nội, đối ngoại' },
+      { name: 'Nghị viện (Quốc hội)', desc: 'Đại diện cao nhất của nhân dân, chức năng là Lập pháp' },
+      { name: 'Chính phủ', desc: 'Cơ quan đứng đầu bộ máy nhà nước, chịu trách nhiệm đề ra các biện pháp tổ chức các quy định luật' },
+      { name: 'Tòa án', desc: 'Cơ quan thực hiện quyền tư pháp, xét xử các vụ án, bảo đảm cho pháp luật' },
+      { name: 'Cơ quan công tố', desc: 'Cơ quan thực hiện việc buộc tội của Nhà nước đối với người phạm tội trước tòa' }
+    ];
+
+    const QUIZ_BANK = [
+      { id: 'q1', cat: 'p1', q: 'Ví dụ: Cơ quan Thi hành án dân sự phong tỏa tài khoản ngân hàng hoặc kê biên tài sản khi cá nhân trốn tránh nghĩa vụ trả nợ theo bản án có hiệu lực minh họa cho đặc trưng nào của Nhà nước?', opts: ['Nhà nước đại diện cho xã hội thực hiện quyền lực công cộng có khả năng áp đặt chung cho mọi chủ thể trong xã hội', 'Nhà nước thực hiện phân chia cư dân theo lãnh thổ để quản lý', 'Nhà nước có chủ quyền quốc gia', 'Nhà nước thực hiện các khoản thuế bắt buộc'], ans: 0, exp: 'Biện pháp cưỡng chế (phong tỏa tài khoản, kê biên tài sản) thể hiện quyền lực công cộng có tính cưỡng chế và áp đặt chung.' },
+      { id: 'q2', cat: 'p1', q: 'Ví dụ: Mọi công dân sinh sống tại TP. Cần Thơ bất kể dân tộc Kinh, Khmer hay Hoa đều chịu sự quản lý hành chính của chính quyền TP. Cần Thơ minh họa cho đặc trưng nào?', opts: ['Nhà nước có chủ quyền quốc gia', 'Nhà nước thực hiện phân chia cư dân theo lãnh thổ để quản lý', 'Nhà nước ban hành pháp luật để quản lý xã hội', 'Nhà nước thực hiện các khoản thuế bắt buộc'], ans: 1, exp: 'Quản lý dân cư theo địa giới hành chính/nơi ở (TP. Cần Thơ), không phân biệt huyết thống hay dân tộc.' },
+      { id: 'q3', cat: 'p1', q: 'Ví dụ: Việt Nam toàn quyền ban hành Hiến pháp, quyết định gia nhập Liên Hợp Quốc, WTO hoặc ký kết hiệp định thương mại tự do thể hiện đặc trưng nào?', opts: ['Nhà nước ban hành pháp luật để quản lý xã hội', 'Nhà nước thực hiện quyền lực công cộng', 'Nhà nước có chủ quyền quốc gia', 'Nhà nước phân chia cư dân theo lãnh thổ'], ans: 2, exp: 'Chủ quyền quốc gia thể hiện quyền tự quyết tối cao trong đối nội (Hiến pháp, kinh tế) và độc lập trong đối ngoại (gia nhập LHQ, WTO).' },
+      { id: 'q4', cat: 'p1', q: 'Ví dụ: Quốc hội ban hành Luật Trật tự, an toàn giao thông đường bộ quy định người đi xe máy phải đội mũ bảo hiểm minh họa cho đặc trưng nào?', opts: ['Nhà nước thực hiện các khoản thuế bắt buộc', 'Nhà nước có chủ quyền quốc gia', 'Nhà nước phân chia cư dân theo lãnh thổ', 'Nhà nước ban hành pháp luật để quản lý xã hội'], ans: 3, exp: 'Ban hành luật bắt buộc mọi người tuân theo và xử phạt hành chính khi vi phạm là đặc trưng ban hành pháp luật để quản lý xã hội.' },
+      { id: 'q5', cat: 'p1', q: 'Chính phủ thực hiện bình ổn giá xăng dầu, điện, nước sinh hoạt và dự trữ lương thực quốc gia là ví dụ của chức năng nào?', opts: ['Chức năng đối nội', 'Chức năng đối ngoại', 'Chức năng tư pháp', 'Chức năng công tố'], ans: 0, exp: 'Giải quyết vấn đề kinh tế, đời sống trong nội bộ đất nước thuộc Chức năng đối nội.' },
+      { id: 'q6', cat: 'p1', q: 'Quân đội nhân dân Việt Nam tuần tra, canh giữ vùng biển, vùng trời, biên giới quốc gia và diễn tập phòng thủ là ví dụ của chức năng nào?', opts: ['Chức năng đối nội', 'Chức năng đối ngoại', 'Chức năng lập pháp', 'Chức năng hành chính'], ans: 1, exp: 'Bảo vệ an toàn lãnh thổ, chống xâm lấn và ứng phó mối đe dọa an ninh từ bên ngoài thuộc Chức năng đối ngoại.' },
+      { id: 'q7', cat: 'p1', q: 'Theo đề cương Câu 3, Hình thức Nhà nước Cộng hòa Xã hội Chủ nghĩa Việt Nam gồm 3 yếu tố nào?', opts: ['Chính thể: Cộng hòa tổng thống | Cấu trúc: Liên bang | Chế độ: Dân chủ tự do', 'Chính thể: Cộng hòa đại nghị | Cấu trúc: Nhà nước đơn nhất | Chế độ: Dân chủ xã hội chủ nghĩa', 'Chính thể: Quân chủ lập hiến | Cấu trúc: Nhà nước đơn nhất | Chế độ: Dân chủ xã hội chủ nghĩa', 'Chính thể: Cộng hòa hỗn hợp | Cấu trúc: Nhà nước đơn nhất | Chế độ: Dân chủ nhân dân'], ans: 1, exp: 'Đề cương Câu 3 ghi rõ: Hình thức chính thể: Cộng hòa đại nghị; Hình thức cấu trúc: Nhà nước đơn nhất; Chế độ chính trị: Dân chủ xã hội chủ nghĩa.' },
+      { id: 'q8', cat: 'p1', q: 'Trong chế độ chính trị Việt Nam, sự lãnh đạo toàn diện của Đảng Cộng sản Việt Nam được quy định tại điều khoản nào (theo Đề cương Câu 3)?', opts: ['Điều 2 Hiến pháp 2013', 'Điều 3 Hiến pháp 2013', 'Điều 4 Hiến pháp 2013', 'Điều 5 Hiến pháp 2013'], ans: 2, exp: 'Đặt dưới sự lãnh đạo toàn diện của Đảng Cộng sản Việt Nam theo Điều 4 Hiến pháp 2013.' },
+      { id: 'q9', cat: 'p1', q: 'Cơ quan nào là "cơ quan đại biểu cao nhất của Nhân dân, cơ quan quyền lực nhà nước cao nhất" ở Việt Nam?', opts: ['Chính phủ', 'Chủ tịch nước', 'Quốc hội', 'Tòa án nhân dân tối cao'], ans: 2, exp: 'Theo bảng Hình thức chính thể (Câu 3): Quốc hội là cơ quan đại biểu cao nhất của Nhân dân, cơ quan quyền lực nhà nước cao nhất.' },
+      { id: 'q10', cat: 'p2', q: 'Theo sơ đồ Bộ máy Nhà nước CHXHCN Việt Nam (hình gửi kèm), "Hệ thống cơ quan quyền lực Nhà nước" bao gồm những cơ quan nào?', opts: ['Trung ương: Chính phủ; Địa phương: UBND (Sở, Phòng ban)', 'Trung ương: Quốc hội; Địa phương: HĐND các cấp', 'Chủ tịch nước và Quốc hội', 'TAND và TAQS các cấp'], ans: 1, exp: 'Nhánh 1 của sơ đồ: Hệ thống cơ quan quyền lực Nhà nước gồm Trung ương: Quốc hội và Địa phương: HĐND các cấp.' },
+      { id: 'q11', cat: 'p2', q: 'Theo sơ đồ Bộ máy Nhà nước CHXHCN Việt Nam, "Hệ thống các cơ quan quản lý Nhà nước (hành chính)" gồm:', opts: ['Trung ương: Quốc hội; Địa phương: HĐND các cấp', 'Trung ương: Chính phủ; Địa phương: UBND (Sở, Phòng ban)', 'Chủ tịch nước và các Bộ', 'VKSND và VKSQK'], ans: 1, exp: 'Nhánh 3 của sơ đồ: Hệ thống các cơ quan quản lý Nhà nước (hành chính) gồm Trung ương: Chính phủ và Địa phương: UBND (Sở, Phòng ban).' },
+      { id: 'q12', cat: 'p2', q: 'Theo sơ đồ hình gửi kèm, "Hệ thống cơ quan xét xử" gồm các cấp nào?', opts: ['TAND (tối cao, tỉnh, khu vực) và TAQS (Trung ương, quân khu, khu vực)', 'VKSND (tối cao, tỉnh, khu vực) và VKSQK (Trung ương, quân khu, khu vực)', 'TAND tối cao và TAND huyện', 'Chỉ có TAND tối cao và TAND tỉnh'], ans: 0, exp: 'Sơ đồ ghi rõ: TAND (tối cao, tỉnh, khu vực) và TAQS (Trung ương, quân khu, khu vực).' },
+      { id: 'q13', cat: 'p2', q: 'Theo sơ đồ hình gửi kèm, nhánh thứ 5 (Hệ thống cơ quan kiểm soát/kiểm sát) bao gồm:', opts: ['TAND (tối cao, tỉnh, khu vực) và TAQS (Trung ương, quân khu, khu vực)', 'VKSND (tối cao, tỉnh, khu vực) và VKSQK (Trung ương, quân khu, khu vực)', 'Thanh tra Chính phủ và Kiểm toán Nhà nước', 'UBND (Sở, Phòng ban) và HĐND các cấp'], ans: 1, exp: 'Nhánh 5 của sơ đồ gồm VKSND (tối cao, tỉnh, khu vực) và VKSQK (Trung ương, quân khu, khu vực).' },
+      { id: 'q14', cat: 'p2', q: 'Trong 5 Thiết chế cơ bản (Câu 4), thiết chế nào là "Cơ quan thực hiện việc buộc tội của Nhà nước đối với người phạm tội trước tòa"?', opts: ['Tòa án', 'Chính phủ', 'Cơ quan công tố', 'Nguyên thủ quốc gia'], ans: 2, exp: 'Cơ quan công tố (ở Việt Nam là Viện kiểm sát) thực hiện việc buộc tội của Nhà nước đối với người phạm tội trước tòa.' },
+      { id: 'q15', cat: 'p2', q: 'Trong 5 Thiết chế cơ bản (Câu 4), thiết chế nào là "Người đứng đầu nhà nước, thay mặt cho đất nước về vấn đề đối nội, đối ngoại"?', opts: ['Nghị viện (Quốc hội)', 'Chính phủ', 'Nguyên thủ quốc gia', 'Tòa án'], ans: 2, exp: 'Nguyên thủ quốc gia (ở VN là Chủ tịch nước) là người đứng đầu nhà nước, thay mặt cho đất nước về đối nội, đối ngoại.' },
+      { id: 'q16', cat: 'p3', q: '[Bài tập về nhà - Câu 1a] "Người nào quảng cáo gian dối về hàng hóa, dịch vụ, đã bị xử phạt vi phạm hành chính về hành vi này hoặc đã bị kết án về tội này, chưa được xóa án tích mà còn vi phạm, thì bị phạt tiền từ 10.000.000 đồng đến 100.000.000 đồng hoặc phạt cải tạo không giam giữ đến 03 năm." Bộ phận GIẢ ĐỊNH là phần nào?', opts: ['Từ "Người nào quảng cáo gian dối..." đến "...chưa được xóa án tích mà còn vi phạm"', 'Từ "thì bị phạt tiền từ 10.000.000 đồng..." đến "...đến 03 năm"', 'Chỉ có cụm từ "Người nào"', 'Quy phạm này không có bộ phận Giả định'], ans: 0, exp: 'Giả định nêu chủ thể (Người nào) và hoàn cảnh/điều kiện (quảng cáo gian dối..., đã bị xử phạt VPHC hoặc kết án chưa xóa án tích mà còn vi phạm).' },
+      { id: 'q17', cat: 'p3', q: '[Bài tập về nhà - Câu 1a] Trong quy phạm về quảng cáo gian dối nêu trên, đoạn "thì bị phạt tiền từ 10.000.000 đồng đến 100.000.000 đồng hoặc phạt cải tạo không giam giữ đến 03 năm" là bộ phận nào?', opts: ['Giả định', 'Quy định', 'Chế tài', 'Cả Quy định và Chế tài'], ans: 2, exp: 'Chế tài là hậu quả pháp lý phải chịu ("thì bị..."). Bộ phận Quy định (cấm quảng cáo gian dối) bị ẩn trong quy phạm hình sự này.' },
+      { id: 'q18', cat: 'p3', q: '[Bài tập về nhà - Câu 1b] "Người đứng đầu cơ sở trợ giúp phòng, chống bạo lực gia đình có trách nhiệm thông báo cho Công an xã nơi đặt cơ sở về trường hợp người được chăm sóc, điều trị có dấu hiệu bị bạo lực gia đình để bảo vệ, xử lý theo quy định của pháp luật." Quy phạm này gồm những bộ phận nào?', opts: ['Chỉ có Giả định và Chế tài', 'Có Giả định và Quy định (không có Chế tài)', 'Có đủ cả Giả định, Quy định và Chế tài', 'Chỉ có Quy định'], ans: 1, exp: 'Giả định: Người đứng đầu cơ sở trợ giúp phòng, chống BLGĐ (khi có trường hợp người được chăm sóc, điều trị có dấu hiệu bị BLGĐ). Quy định: có trách nhiệm thông báo cho Công an xã... Không nêu Chế tài.' },
+      { id: 'q19', cat: 'p3', q: '[Bài tập về nhà - Câu 1c] "Người có hành vi bạo lực gia đình là người giám hộ hoặc người đại diện theo pháp luật của người bị bạo lực gia đình thì không được thực hiện quyền của người giám hộ, người đại diện theo pháp luật quy định của Luật này đối với vụ việc bạo lực gia đình do mình thực hiện." Phần "thì không được thực hiện quyền của người giám hộ..." là bộ phận nào?', opts: ['Giả định', 'Quy định (quy định cấm đoán)', 'Chế tài', 'Khách thể'], ans: 1, exp: 'Quy định là cách xử sự của chủ thể (phải làm gì, không được làm gì, làm như thế nào). Ở đây là quy định cấm ("không được thực hiện quyền...").' },
+      { id: 'q20', cat: 'p3', q: '[Bài tập về nhà - Câu 2: Nguyễn Chí C] Khi phân tích CHỦ THỂ của vi phạm pháp luật đối với Nguyễn Chí C (sinh 11/7/1991, phạm tội ngày 26/7/2023, nhận thức và sức khỏe bình thường), cần kết luận điều gì?', opts: ['Nguyễn Chí C chưa đủ tuổi chịu trách nhiệm pháp lý', 'Nguyễn Chí C là cá nhân đủ tuổi (32 tuổi), có khả năng nhận thức và điều khiển hành vi bình thường => Có năng lực trách nhiệm pháp lý', 'Nguyễn Chí C là pháp nhân thương mại', 'Chỉ cần ghi họ tên và nghề nghiệp làm thuê'], ans: 1, exp: 'Theo dàn ý Câu 6: Chủ thể là cá nhân A (tuổi, khả năng nhận thức và điều khiển hành vi của mình) => A có năng lực trách nhiệm pháp lý.' },
+      { id: 'q21', cat: 'p3', q: '[Bài tập về nhà - Câu 2: Nguyễn Chí C] KHÁCH THỂ của vi phạm pháp luật bị hành vi của Nguyễn Chí C xâm phạm là gì?', opts: ['Chiếc tủ trưng bày và 20 chiếc lắc, 15 sợi dây chuyền mạ vàng', 'Quyền sở hữu tài sản hợp pháp của anh Phạm Thanh T (và trật tự an toàn xã hội) đang được pháp luật bảo vệ', 'Cây búa tạ dài 34cm và xe mô tô Airblade', 'Anh Phạm Thanh T'], ans: 1, exp: 'Khách thể luôn là QUAN HỆ XÃ HỘI đang được pháp luật bảo vệ bị xâm phạm (ở đây là quyền sở hữu tài sản hợp pháp của anh Phạm Thanh T).' },
+      { id: 'q22', cat: 'p3', q: '[Bài tập về nhà - Câu 2: Nguyễn Chí C] Trong MẶT CHỦ QUAN của vi phạm pháp luật, lỗi của Nguyễn Chí C thuộc loại lỗi nào?', opts: ['Lỗi vô ý vì quá tự tin', 'Lỗi vô ý do cẩu thả', 'Lỗi cố ý trực tiếp (biết hành vi nguy hiểm, thấy trước hậu quả và mong muốn chiếm đoạt tài sản)', 'Không có lỗi'], ans: 2, exp: 'C chuẩn bị búa tạ, đi cùng đồng bọn Nguyễn Huỳnh L chờ sẵn bằng xe Airblade, xông vào đập tủ lấy trang sức => Lỗi cố ý trực tiếp; mục đích chiếm đoạt tài sản; động cơ vụ lợi.' },
+      { id: 'q23', cat: 'p3', q: '[Bài tập về nhà - Câu 2: Nguyễn Chí C] Yếu tố nào sau đây KHÔNG thuộc MẶT KHÁCH QUAN trong tình huống của Nguyễn Chí C?', opts: ['Hành vi đập bể tủ, cướp giật/chiếm đoạt 20 lắc đeo tay và 15 dây chuyền mạ vàng', 'Hậu quả thiệt hại tài sản tổng giá trị 7.276.327 đồng và bể 01 cái tủ', 'Thời gian 21h04 ngày 26/7/2023, địa điểm Khóm 3 TT Năm Căn, công cụ búa tạ dài 34cm, phương tiện xe Airblade', 'Lỗi cố ý trực tiếp và động cơ vụ lợi của Nguyễn Chí C'], ans: 3, exp: 'Lỗi, động cơ, mục đích thuộc MẶT CHỦ QUAN. Mặt khách quan gồm: Hành vi trái PL, Hậu quả, Mối quan hệ nhân quả, Thời gian/địa điểm/công cụ/phương tiện.' },
+      { id: 'q24', cat: 'p4', q: 'Khái niệm "Tham nhũng" được quy định trực tiếp tại điều, khoản nào theo Đề cương Câu 7?', opts: ['Khoản 1 Điều 2 Luật Phòng chống tham nhũng 2018', 'Khoản 1 Điều 3 Luật Phòng chống tham nhũng 2018, sửa đổi bổ sung 2025', 'Khoản 2 Điều 3 Luật Phòng chống tham nhũng 2018', 'Điều 4 Hiến pháp 2013'], ans: 1, exp: 'Thuộc chính xác: khoản 1 điều 3 luật Phòng chống tham nhũng 2018, sửa đổi bổ sung 2025.' },
+      { id: 'q25', cat: 'p4', q: 'Theo bảng Đặc điểm hành vi tham nhũng (Câu 7), đặc điểm "Là hành vi của những người có chức vụ quyền hạn" có Điều, khoản liên quan là gì?', opts: ['Khoản 2 Điều 3', 'Điều 2 (Khoản 1 và Khoản 2)', 'Điều 4 Hiến pháp 2013', 'Khoản 1 Điều 1'], ans: 0, exp: 'Bảng Câu 7: Đặc điểm 1 (người có chức vụ quyền hạn) → Trực tiếp: Khoản 1 Điều 3 | Liên quan: Khoản 2 Điều 3.' },
+      { id: 'q26', cat: 'p4', q: 'Theo bảng Đặc điểm hành vi tham nhũng (Câu 7), đặc điểm "Là hành vi lợi dụng chức vụ vì vụ lợi" có Điều, khoản liên quan là gì?', opts: ['Khoản 2 Điều 3', 'Điều 2 (Khoản 1 và Khoản 2)', 'Điều 5 (Khoản 1)', 'Điều 10 Luật PCTN'], ans: 1, exp: 'Bảng Câu 7: Đặc điểm 2 (lợi dụng chức vụ vì vụ lợi) → Trực tiếp: Khoản 1 Điều 3 | Liên quan: Điều 2 (Khoản 1 và Khoản 2).' },
+      { id: 'q27', cat: 'p4', q: 'Theo Đề cương Câu 7, Khu vực TRONG Nhà nước có bao nhiêu hành vi tham nhũng và Khu vực NGOÀI Nhà nước có bao nhiêu hành vi?', opts: ['Trong Nhà nước: 10 hành vi | Ngoài Nhà nước: 2 hành vi', 'Trong Nhà nước: 12 hành vi | Ngoài Nhà nước: 3 hành vi', 'Trong Nhà nước: 12 hành vi | Ngoài Nhà nước: 5 hành vi', 'Trong Nhà nước: 8 hành vi | Ngoài Nhà nước: 3 hành vi'], ans: 1, exp: 'Luật PCTN quy định 12 hành vi tham nhũng trong khu vực Nhà nước và 3 hành vi trong khu vực ngoài Nhà nước.' },
+      { id: 'q28', cat: 'p4', q: '3 hành vi tham nhũng ở KHU VỰC NGOÀI NHÀ NƯỚC là những hành vi nào?', opts: ['Tham ô tài sản; Nhận hối lộ; Nhũng nhiễu vì vụ lợi', 'Tham ô tài sản; Nhận hối lộ; Giả mạo trong công tác vì vụ lợi', 'Tham ô tài sản; Nhận hối lộ; Đưa hối lộ, môi giới hối lộ để giải quyết công việc của doanh nghiệp, tổ chức mình vì vụ lợi', 'Tham ô tài sản; Lạm quyền vì vụ lợi; Sử dụng trái phép tài sản công'], ans: 2, exp: '3 hành vi ngoài Nhà nước: (1) Tham ô tài sản, (2) Nhận hối lộ, (3) Đưa hối lộ, môi giới hối lộ để giải quyết công việc của doanh nghiệp, tổ chức mình vì vụ lợi.' },
+      { id: 'q29', cat: 'p4', q: 'Hành vi nào sau đây CHỈ thuộc danh mục hành vi tham nhũng khu vực TRONG Nhà nước (không có ở ngoài Nhà nước)?', opts: ['Tham ô tài sản', 'Nhận hối lộ', 'Nhũng nhiễu vì vụ lợi; Giả mạo trong công tác vì vụ lợi; Lạm quyền trong khi thi hành nhiệm vụ, công vụ vì vụ lợi', 'Đưa hối lộ, môi giới hối lộ để giải quyết công việc của doanh nghiệp mình vì vụ lợi'], ans: 2, exp: 'Ngoài Nhà nước chỉ có 3 hành vi. 9 hành vi còn lại (nhũng nhiễu, giả mạo công tác, lạm quyền, bao che...) chỉ thuộc khu vực trong Nhà nước.' },
+      { id: 'q30', cat: 'p5', q: 'Ví dụ: Một người phạm tội trộm cắp bị phạt 3 năm tù, bị hạn chế quyền tự do đi lại nhưng vẫn có quyền chăm sóc sức khỏe, ăn uống, không bị tra tấn minh họa cho tính chất nào của Quyền con người?', opts: ['Tính phổ quát', 'Tính không thể chuyển nhượng', 'Tính không thể phân chia', 'Tính liên hệ và phụ thuộc'], ans: 1, exp: 'Tính không thể chuyển nhượng: không thể bị tước bỏ hay từ bỏ, trừ những tình huống cụ thể và theo đúng thủ tục do luật định.' },
+      { id: 'q31', cat: 'p5', q: 'Ví dụ: Một quốc gia không thể lấy lý do đang tập trung xóa đói giảm nghèo, phát triển kinh tế để cấm người dân tiếp cận thông tin, cấm khiếu nại tố cáo minh họa cho tính chất nào?', opts: ['Tính phổ quát', 'Tính không thể chuyển nhượng', 'Tính không thể phân chia', 'Tính liên hệ và phụ thuộc'], ans: 2, exp: 'Tính không thể phân chia: tất cả quyền con người đều có tầm quan trọng như nhau, không có quyền nào "cao hơn" hay "quan trọng hơn" quyền nào.' },
+      { id: 'q32', cat: 'p5', q: 'Ví dụ: Công dân được bảo đảm tốt quyền giáo dục sẽ có đủ năng lực tìm việc tốt (quyền lao động) và sáng suốt bầu đại biểu Quốc hội (quyền bầu cử) minh họa cho tính chất nào?', opts: ['Tính phổ quát', 'Tính không thể chuyển nhượng', 'Tính không thể phân chia', 'Tính liên hệ và phụ thuộc'], ans: 3, exp: 'Tính liên hệ và phụ thuộc: thực hiện thành công 1 quyền sẽ thúc đẩy thực hiện các quyền khác.' },
+      { id: 'q33', cat: 'p5', q: 'Trong 3 cấp độ nghĩa vụ quyền con người, cấp độ nào đối với CHỦ THỂ PHI NHÀ NƯỚC là "nghĩa vụ pháp lý KHÔNG bắt buộc (mang tính tự nguyện, bổn phận, trách nhiệm xã hội)"?', opts: ['Nghĩa vụ tôn trọng', 'Nghĩa vụ bảo vệ', 'Nghĩa vụ thực hiện', 'Cả 3 nghĩa vụ đều không bắt buộc'], ans: 2, exp: 'Với Chủ thể Phi Nhà nước: Tôn trọng & Bảo vệ là bắt buộc; còn Nghĩa vụ THỰC HIỆN là KHÔNG bắt buộc (tự nguyện, từ thiện, trao học bổng, xây nhà tình nghĩa...).' },
+      { id: 'q34', cat: 'p5', q: 'Ví dụ: Công ty A xả chất thải chưa qua xử lý ra sông, cơ quan nhà nước vào cuộc thanh tra phạt tiền, đình chỉ hoạt động (theo Luật Bảo vệ môi trường 2020) là ví dụ của cấp độ nghĩa vụ nào?', opts: ['Nghĩa vụ tôn trọng (Chủ thể Nhà nước)', 'Nghĩa vụ bảo vệ (Chủ thể Nhà nước)', 'Nghĩa vụ thực hiện (Chủ thể Nhà nước)', 'Nghĩa vụ bảo vệ (Chủ thể Phi Nhà nước)'], ans: 1, exp: 'Nhà nước dùng quyền lực công xử lý hành vi xâm phạm do "bên thứ ba" (Công ty A) gây ra cho người dân => Nghĩa vụ bảo vệ của Chủ thể Nhà nước.' },
+      { id: 'q35', cat: 'p5', q: 'Ví dụ: Cơ quan đăng ký kinh doanh cấp phép cho ngành nghề hợp pháp, không tự đặt ra "giấy phép con" sách nhiễu minh họa cho nghĩa vụ nào?', opts: ['Nghĩa vụ tôn trọng (Chủ thể Nhà nước)', 'Nghĩa vụ bảo vệ (Chủ thể Nhà nước)', 'Nghĩa vụ thực hiện (Chủ thể Nhà nước)', 'Nghĩa vụ tôn trọng (Chủ thể Phi Nhà nước)'], ans: 0, exp: 'Cơ quan nhà nước tự kiềm chế quyền lực công, tuyệt đối không lạm quyền hay can thiệp trái luật => Nghĩa vụ tôn trọng.' },
+      { id: 'q36', cat: 'p5', q: 'Ví dụ: Nhà nước đầu tư đường sá, xây trường học, làm đường dốc xe lăn cho người khuyết tật, đưa quyền con người vào giáo dục (QĐ 1309/QĐ-TTg) thuộc nghĩa vụ nào?', opts: ['Nghĩa vụ tôn trọng', 'Nghĩa vụ bảo vệ', 'Nghĩa vụ thực hiện (Chủ thể Nhà nước)', 'Nghĩa vụ thực hiện (Chủ thể Phi Nhà nước)'], ans: 2, exp: 'Chủ động thực hiện các biện pháp tích cực (nội luật hóa, tuyên truyền giáo dục, đầu tư hạ tầng, an sinh xã hội) => Nghĩa vụ thực hiện của Chủ thể Nhà nước.' }
+    ];
+
+    // =========================================================================
+    // TRẠNG THÁI & LƯU TRỮ (MẶC ĐỊNH BẬT GÕ KHÔNG CẦN DẤU)
+    // =========================================================================
+    const defaultState = {
+      xp: 0,
+      combo: 0,
+      mastered: [],
+      wrongIds: [],
+      settings: {
+        ignoreAccents: true,
+        sound: true,
+        timer: 0,
+        autoNext: false
+      }
+    };
+
+    let state = loadState();
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return JSON.parse(JSON.stringify(defaultState));
+        const parsed = JSON.parse(raw);
+        return {
+          xp: Number(parsed.xp) || 0,
+          combo: Number(parsed.combo) || 0,
+          mastered: Array.isArray(parsed.mastered) ? parsed.mastered : [],
+          wrongIds: Array.isArray(parsed.wrongIds) ? parsed.wrongIds : [],
+          settings: Object.assign({}, defaultState.settings, parsed.settings || {})
+        };
+      } catch (e) {
+        return JSON.parse(JSON.stringify(defaultState));
+      }
+    }
+    function saveState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+      updateHeaderStats();
+    updateSoundQuickBtn();
+    }
+    function updateHeaderStats() {
+      document.getElementById('xpVal').textContent = state.xp;
+      document.getElementById('comboVal').textContent = state.combo;
+      document.getElementById('masteredVal').textContent = state.mastered.length;
+      document.getElementById('totalConceptVal').textContent = CONCEPTS.length;
+      document.getElementById('wrongCountVal').textContent = state.wrongIds.length;
+    }
+
+    // =========================================================================
+    // ÂM THANH & PHÁO GIẤY & TIỆN ÍCH CHUẨN HÓA BỎ DẤU
+    // =========================================================================
+    let audioCtx = null;
+    function getAudioCtx() {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return null;
+      if (!audioCtx) audioCtx = new AC();
+      return audioCtx;
+    }
+    function unlockAudio() {
+      try {
+        const ctx = getAudioCtx();
+        if (!ctx) return;
+        if (ctx.state === 'suspended') ctx.resume().catch(() => {});
+        const buf = ctx.createBuffer(1, 1, 22050);
+        const src = ctx.createBufferSource();
+        src.buffer = buf;
+        src.connect(ctx.destination);
+        src.start(0);
+      } catch (e) {}
+    }
+    ['pointerdown', 'touchstart', 'click', 'keydown'].forEach(evt => {
+      window.addEventListener(evt, unlockAudio, { once: true, passive: true });
+    });
+
+    function playTone(type) {
+      if (!state.settings.sound) return;
+      try {
+        const ctx = getAudioCtx();
+        if (!ctx) return;
+        const startSound = () => {
+          const now = ctx.currentTime + 0.01;
+          const scheduleNote = (freq, startOffset, dur, wave, vol) => {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = wave;
+            osc.frequency.setValueAtTime(freq, now + startOffset);
+            gain.gain.setValueAtTime(0.0001, now + startOffset);
+            gain.gain.linearRampToValueAtTime(vol, now + startOffset + 0.012);
+            gain.gain.exponentialRampToValueAtTime(0.0001, now + startOffset + dur);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(now + startOffset);
+            osc.stop(now + startOffset + dur + 0.02);
+          };
+          if (type === 'tap') {
+            scheduleNote(640, 0, 0.06, 'sine', 0.16);
+          } else if (type === 'ok') {
+            scheduleNote(523.25, 0, 0.14, 'triangle', 0.34);
+            scheduleNote(659.25, 0.09, 0.16, 'triangle', 0.36);
+            scheduleNote(783.99, 0.18, 0.24, 'triangle', 0.38);
+          } else if (type === 'win') {
+            scheduleNote(523.25, 0, 0.14, 'triangle', 0.36);
+            scheduleNote(659.25, 0.09, 0.14, 'triangle', 0.36);
+            scheduleNote(783.99, 0.18, 0.16, 'triangle', 0.38);
+            scheduleNote(1046.5, 0.27, 0.38, 'sine', 0.42);
+          } else {
+            scheduleNote(240, 0, 0.16, 'sawtooth', 0.24);
+            scheduleNote(175, 0.13, 0.24, 'sawtooth', 0.26);
+          }
+        };
+        if (ctx.state === 'suspended') {
+          ctx.resume().then(startSound).catch(() => {});
+        } else {
+          startSound();
+        }
+      } catch (e) {}
+    }
+
+    function updateSoundQuickBtn() {
+      const btn = document.getElementById('soundQuickBtn');
+      if (btn) btn.textContent = state.settings.sound ? '🔊' : '🔇';
+    }
+    function toggleQuickSound() {
+      state.settings.sound = !state.settings.sound;
+      saveState();
+      updateSoundQuickBtn();
+      if (state.settings.sound) {
+        playTone('ok');
+        showToast('🔊 Đã bật âm thanh!');
+      } else {
+        showToast('🔇 Đã tắt âm thanh');
+      }
+    }
+
+    function fireConfetti() {
+      const canvas = document.getElementById('confettiCanvas');
+      const ctx = canvas.getContext('2d');
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      const colors = ['#8B1E24', '#F5D061', '#15803D', '#2563EB', '#EA580C'];
+      const pieces = [];
+      for (let i = 0; i < 85; i++) {
+        pieces.push({
+          x: canvas.width / 2 + (Math.random() - 0.5) * 180,
+          y: canvas.height * 0.35,
+          vx: (Math.random() - 0.5) * 14,
+          vy: -Math.random() * 11 - 3,
+          w: Math.random() * 8 + 5,
+          h: Math.random() * 6 + 4,
+          c: colors[Math.floor(Math.random() * colors.length)],
+          rot: Math.random() * 360,
+          vrot: (Math.random() - 0.5) * 12,
+          life: 1
+        });
+      }
+      function tick() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        let alive = false;
+        for (const p of pieces) {
+          p.x += p.vx; p.y += p.vy; p.vy += 0.38; p.rot += p.vrot; p.life -= 0.015;
+          if (p.life > 0) {
+            alive = true;
+            ctx.save();
+            ctx.globalAlpha = Math.max(0, p.life);
+            ctx.translate(p.x, p.y);
+            ctx.rotate(p.rot * Math.PI / 180);
+            ctx.fillStyle = p.c;
+            ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+            ctx.restore();
+          }
+        }
+        if (alive) requestAnimationFrame(tick);
+        else ctx.clearRect(0, 0, canvas.width, canvas.height);
+      }
+      requestAnimationFrame(tick);
+    }
+
+    function addReward(xpGain, conceptIdForMaster) {
+      state.combo += 1;
+      state.xp += xpGain + Math.min(state.combo * 2, 20);
+      if (conceptIdForMaster && !state.mastered.includes(conceptIdForMaster)) {
+        state.mastered.push(conceptIdForMaster);
+      }
+      saveState();
+    }
+    function breakCombo() { state.combo = 0; saveState(); }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 2500);
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+    function shuffle(arr) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function stripVietnameseAccents(str) {
+      return str
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .replace(/đ/g, 'd')
+        .replace(/Đ/g, 'D');
+    }
+
+    function normalizeWord(w) {
+      let s = w.toLowerCase().replace(/^[\s.,;:()\[\]"“”'‘’\-–—]+|[\s.,;:()\[\]"“”'‘’\-–—]+$/g, '');
+      if (state.settings.ignoreAccents) s = stripVietnameseAccents(s);
+      return s;
+    }
+
+    function tokenizeWords(text) {
+      return text.trim().split(/\s+/).map(w => ({ raw: w, norm: normalizeWord(w) })).filter(x => x.norm.length > 0);
+    }
+
+    // =========================================================================
+    // CHUYỂN TAB, CẢNH BÁO ZALO & CÀI ĐẶT
+    // =========================================================================
+    function switchTab(tab) {
+      document.querySelectorAll('.tab-panel').forEach(p => p.style.display = 'none');
+      document.getElementById('tab-' + tab).style.display = 'block';
+      document.querySelectorAll('.nav-tab').forEach(b => {
+        b.classList.toggle('active', b.getAttribute('data-tab') === tab);
+      });
+      if (tab !== 'quiz') stopQuizTimer();
+      if (tab === 'learn') renderLearn();
+      if (tab === 'diagram') renderDiagram();
+      if (tab === 'quiz') renderQuizCategoryRow();
+      if (tab === 'handbook') renderHandbook();
+    }
+
+    function detectInAppBrowser() {
+      const ua = navigator.userAgent || '';
+      if (/Zalo|FBAN|FBAV|Messenger|Instagram|Line/i.test(ua)) {
+        document.getElementById('inAppBanner').style.display = 'block';
+      }
+    }
+    function copyCurrentLink() {
+      const url = window.location.href;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(() => showToast('✅ Đã copy link! Hãy dán vào Safari hoặc Chrome.'));
+      } else {
+        const ta = document.createElement('textarea');
+        ta.value = url; document.body.appendChild(ta); ta.select();
+        document.execCommand('copy'); document.body.removeChild(ta);
+        showToast('✅ Đã copy link! Hãy dán vào Safari hoặc Chrome.');
+      }
+    }
+
+    let deferredPrompt = null;
+    window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferredPrompt = e; });
+    function handleInstallClick() {
+      if (deferredPrompt) {
+        deferredPrompt.prompt();
+        deferredPrompt.userChoice.then(() => { deferredPrompt = null; });
+      } else {
+        document.getElementById('installModal').classList.add('open');
+      }
+    }
+    function closeInstallModal() { document.getElementById('installModal').classList.remove('open'); }
+
+    function openSettings() {
+      document.getElementById('optIgnoreAccents').checked = state.settings.ignoreAccents;
+      document.getElementById('optSound').checked = state.settings.sound;
+      document.getElementById('optTimer').value = String(state.settings.timer);
+      document.getElementById('optAutoNext').checked = state.settings.autoNext;
+      document.getElementById('settingsModal').classList.add('open');
+    }
+    function closeSettings() { document.getElementById('settingsModal').classList.remove('open'); }
+    function saveSettings() {
+      state.settings.ignoreAccents = document.getElementById('optIgnoreAccents').checked;
+      state.settings.sound = document.getElementById('optSound').checked;
+      state.settings.timer = Number(document.getElementById('optTimer').value) || 0;
+      state.settings.autoNext = document.getElementById('optAutoNext').checked;
+      saveState();
+      updateAccentBar();
+      updateSoundQuickBtn();
+      if (state.settings.sound) playTone('tap');
+      showToast('Đã lưu cài đặt');
+    }
+    function resetAllProgress() {
+      if (!confirm('Bạn có chắc muốn xóa toàn bộ điểm XP, danh sách khái niệm đã thuộc và kho câu sai không?')) return;
+      state = JSON.parse(JSON.stringify(defaultState));
+      saveState();
+      closeSettings();
+      renderLearn();
+      renderQuizCategoryRow();
+      showToast('Đã xóa toàn bộ tiến độ');
+    }
+
+    // =========================================================================
+    // TAB 1: LUYỆN KHÁI NIỆM HỢP NHẤT (CHUYỂN DẠNG LINH HOẠT NGAY TẠI CHỖ)
+    // =========================================================================
+    let cIndex = 0;
+    let learnMode = 'builder'; // 'builder' | 'cloze' | 'first' | 'blank'
+    let bPool = [];
+    let bSelected = [];
+    let bChecked = false;
+    let peekTimeout = null;
+
+    function selectConcept(idx) {
+      cIndex = idx;
+      initBuilderState();
+      renderLearn();
+    }
+
+    function setLearnMode(mode) {
+      learnMode = mode;
+      if (mode === 'builder') initBuilderState();
+      renderLearn();
+    }
+
+    function initBuilderState() {
+      const c = CONCEPTS[cIndex];
+      bPool = shuffle(c.chunks.map((text, origIdx) => ({ text, origIdx })));
+      bSelected = [];
+      bChecked = false;
+    }
+
+    function toggleIgnoreAccents() {
+      state.settings.ignoreAccents = !state.settings.ignoreAccents;
+      saveState();
+      updateAccentBar();
+      showToast(state.settings.ignoreAccents ? '⚡ Đã bật: Gõ không cần dấu vẫn tính đúng!' : '🎯 Đã bật: Bắt buộc đúng cả dấu tiếng Việt!');
+    }
+
+    function updateAccentBar() {
+      const bar = document.getElementById('accentBar');
+      if (!bar) return;
+      if (learnMode === 'builder') {
+        bar.style.display = 'none';
+        return;
+      }
+      bar.style.display = 'flex';
+      const label = document.getElementById('accentLabel');
+      const btn = document.getElementById('accentToggleBtn');
+      if (state.settings.ignoreAccents) {
+        bar.classList.remove('strict');
+        label.innerHTML = '⚡ <strong>Gõ không cần dấu đang BẬT</strong> — bạn chỉ cần nhớ đúng từng chữ & số điều luật (vd: <em>nha nuoc la...</em>)!';
+        btn.textContent = 'Đổi sang bắt buộc dấu';
+      } else {
+        bar.classList.add('strict');
+        label.innerHTML = '🎯 <strong>Chế độ bắt buộc đúng dấu</strong> — phải gõ chuẩn cả dấu tiếng Việt.';
+        btn.textContent = 'Bật gõ không cần dấu';
+      }
+    }
+
+    function makeFirstLetterHint(text) {
+      return text.split(/\s+/).map(tok => {
+        const clean = tok.replace(/^["“(]+/, '');
+        const prefix = tok.slice(0, tok.length - clean.length);
+        const punctMatch = clean.match(/[.,;:)"”]+$/);
+        const punct = punctMatch ? punctMatch[0] : '';
+        const core = clean.slice(0, clean.length - punct.length);
+        if (!core) return tok;
+        if (/^\d+$/.test(core)) return prefix + '#'.repeat(core.length) + punct;
+        const firstCh = state.settings.ignoreAccents ? stripVietnameseAccents(core[0]) : core[0];
+        return prefix + firstCh + '…' + punct;
+      }).join(' ');
+    }
+
+    function renderLearn() {
+      // Concept list chips
+      document.getElementById('conceptList').innerHTML = CONCEPTS.map((c, i) => {
+        const isDone = state.mastered.includes(c.id);
+        const cls = ['chip', i === cIndex ? 'active' : '', isDone ? 'mastered' : ''].join(' ');
+        return `<button type="button" class="${cls}" onclick="selectConcept(${i})">${isDone ? '✅ ' : ''}${escapeHtml(c.short)}</button>`;
+      }).join('');
+
+      // Mode switcher highlight
+      ['builder', 'cloze', 'first', 'blank'].forEach(m => {
+        document.getElementById('mPill_' + m).classList.toggle('active', learnMode === m);
+      });
+
+      const c = CONCEPTS[cIndex];
+      document.getElementById('cTitle').textContent = c.title;
+      document.getElementById('cTags').innerHTML =
+        (c.isLaw ? '<span class="tag law">⚖️ Thuộc từng chữ</span>' : '<span class="tag">📌 Ý chính</span>') +
+        (state.mastered.includes(c.id) ? '<span class="tag done">✅ Đã thuộc 100%</span>' : '');
+      document.getElementById('cMnemonic').innerHTML = '🧠 <strong>Mẹo nhớ nhanh:</strong> ' + escapeHtml(c.mnemonic);
+
+      updateAccentBar();
+
+      const ws = document.getElementById('learnWorkspace');
+      const actions = document.getElementById('learnActions');
+      if (!bChecked) document.getElementById('learnFeedback').innerHTML = '';
+
+      if (learnMode === 'builder') {
+        const zoneHtml = bSelected.length === 0
+          ? '<span style="color:var(--muted);font-size:14px;">👆 Bấm lần lượt các mảnh ghép bên dưới để xếp thành câu chuẩn từng chữ...</span>'
+          : bSelected.map((poolIdx, pos) => {
+              const item = bPool[poolIdx];
+              let st = '';
+              if (bChecked) st = (item.origIdx === pos) ? ' is-ok' : ' is-bad';
+              return `<button type="button" class="chunk-btn placed${st}" onclick="removeBuilderChunk(${pos})">${escapeHtml(item.text)}</button>`;
+            }).join('');
+
+        const poolHtml = bPool.map((item, idx) => {
+          const used = bSelected.includes(idx);
+          return `<button type="button" class="chunk-btn${used ? ' used' : ''}" onclick="pickBuilderChunk(${idx})">${escapeHtml(item.text)}</button>`;
+        }).join('');
+
+        ws.innerHTML = `<div class="builder-zone" id="builderZone">${zoneHtml}</div><div class="pool-zone">${poolHtml}</div>`;
+        actions.innerHTML = `
+          <button type="button" class="btn btn-primary" onclick="checkBuilder()">✅ Kiểm tra từng cụm</button>
+          <button type="button" class="btn btn-gold" onclick="hintBuilder()">💡 Gợi ý cụm tiếp</button>
+          <button type="button" class="btn btn-outline" onclick="undoBuilder()">↩️ Xóa cụm cuối</button>
+          <button type="button" class="btn btn-outline" onclick="resetLearn()">🔄 Làm lại</button>
+          <button type="button" class="btn btn-soft" onclick="nextConcept()">Câu tiếp ➡️</button>
+        `;
+      } else if (learnMode === 'cloze') {
+        let html = escapeHtml(c.exact);
+        c.keywords.forEach((kw, idx) => {
+          const escKw = escapeHtml(kw);
+          const pos = html.toLowerCase().indexOf(escKw.toLowerCase());
+          if (pos !== -1) {
+            const widthCh = Math.max(10, Math.min(34, kw.length + 2));
+            const inputTag = `<input type="text" class="cloze-input" id="cloze_${idx}" style="width:${widthCh}ch;" placeholder="(${idx + 1})..." autocomplete="off" />`;
+            html = html.slice(0, pos) + inputTag + html.slice(pos + escKw.length);
+          }
+        });
+        ws.innerHTML = `<div class="cloze-box">${html}</div>`;
+        actions.innerHTML = `
+          <button type="button" class="btn btn-primary" onclick="checkTyping()">🔍 Soi từng chữ</button>
+          <button type="button" class="btn btn-gold" onclick="toggleAnswerPeek()">👁️ Nhìn nhanh 4 giây</button>
+          <button type="button" class="btn btn-outline" onclick="resetLearn()">🔄 Làm lại</button>
+          <button type="button" class="btn btn-soft" onclick="nextConcept()">Câu tiếp ➡️</button>
+        `;
+      } else if (learnMode === 'first') {
+        const hint = makeFirstLetterHint(c.exact);
+        ws.innerHTML = `
+          <div class="first-letter-box"><strong>Gợi ý chữ cái đầu (số điều/năm ẩn bằng #):</strong><br/>${escapeHtml(hint)}</div>
+          <textarea class="essay-input" id="essayInput" placeholder="Gõ lại câu theo gợi ý chữ cái đầu (có thể gõ không dấu)..."></textarea>
+        `;
+        actions.innerHTML = `
+          <button type="button" class="btn btn-primary" onclick="checkTyping()">🔍 Soi từng chữ</button>
+          <button type="button" class="btn btn-gold" onclick="toggleAnswerPeek()">👁️ Nhìn nhanh 4 giây</button>
+          <button type="button" class="btn btn-outline" onclick="resetLearn()">🔄 Làm lại</button>
+          <button type="button" class="btn btn-soft" onclick="nextConcept()">Câu tiếp ➡️</button>
+        `;
+      } else {
+        ws.innerHTML = `
+          <textarea class="essay-input" id="essayInput" placeholder="Thử thách phòng thi: Tự gõ lại toàn bộ khái niệm & điều luật (gõ không dấu vẫn chấm đúng)..."></textarea>
+        `;
+        actions.innerHTML = `
+          <button type="button" class="btn btn-primary" onclick="checkTyping()">🔍 Soi từng chữ</button>
+          <button type="button" class="btn btn-gold" onclick="toggleAnswerPeek()">👁️ Nhìn nhanh 4 giây</button>
+          <button type="button" class="btn btn-outline" onclick="resetLearn()">🔄 Làm lại</button>
+          <button type="button" class="btn btn-soft" onclick="nextConcept()">Câu tiếp ➡️</button>
+        `;
+      }
+    }
+
+    function pickBuilderChunk(poolIdx) {
+      if (bSelected.includes(poolIdx)) return;
+      bSelected.push(poolIdx);
+      bChecked = false;
+      playTone('tap');
+      renderLearn();
+    }
+    function removeBuilderChunk(pos) {
+      bSelected.splice(pos, 1);
+      bChecked = false;
+      renderLearn();
+    }
+    function undoBuilder() {
+      if (bSelected.length === 0) return;
+      bSelected.pop();
+      bChecked = false;
+      renderLearn();
+    }
+    function hintBuilder() {
+      const nextPos = bSelected.length;
+      const c = CONCEPTS[cIndex];
+      if (nextPos >= c.chunks.length) { showToast('Bạn đã xếp đủ tất cả các mảnh!'); return; }
+      const targetPoolIdx = bPool.findIndex((item, idx) => item.origIdx === nextPos && !bSelected.includes(idx));
+      if (targetPoolIdx !== -1) {
+        bSelected.push(targetPoolIdx);
+        bChecked = false;
+        renderLearn();
+        showToast('💡 Đã gợi ý mảnh tiếp theo!');
+      } else {
+        showToast('Có mảnh xếp nhầm vị trí phía trước, hãy bấm vào mảnh sai để gỡ ra nhé!');
+      }
+    }
+    function checkBuilder() {
+      const c = CONCEPTS[cIndex];
+      if (bSelected.length < c.chunks.length) {
+        showToast(`Bạn mới xếp ${bSelected.length}/${c.chunks.length} mảnh. Hãy xếp đủ nhé!`);
+        return;
+      }
+      bChecked = true;
+      renderLearn();
+      let okCount = 0;
+      bSelected.forEach((poolIdx, pos) => { if (bPool[poolIdx].origIdx === pos) okCount++; });
+      const zone = document.getElementById('builderZone');
+      const fb = document.getElementById('learnFeedback');
+      if (okCount === c.chunks.length) {
+        zone.classList.add('correct');
+        playTone('win');
+        fireConfetti();
+        addReward(20, null);
+        fb.innerHTML = `
+          <div class="explain-box ok">
+            <strong>🎉 Xuất sắc! Đúng 100% từng cụm từ!</strong><br/>
+            Muốn thử gõ luôn câu này không?
+            <div class="btn-row" style="margin-top:8px;">
+              <button type="button" class="btn btn-ok btn-sm" onclick="setLearnMode('cloze')">➡️ Chuyển sang Điền từ khóa</button>
+              <button type="button" class="btn btn-primary btn-sm" onclick="setLearnMode('blank')">🔥 Thử Gõ trắng 100%</button>
+            </div>
+          </div>`;
+        if (state.settings.autoNext) setTimeout(() => nextConcept(), 1400);
+      } else {
+        zone.classList.add('wrong');
+        playTone('err');
+        breakCombo();
+        fb.innerHTML = `<div class="explain-box bad"><strong>⚠️ Đúng ${okCount}/${c.chunks.length} vị trí.</strong> Các mảnh màu đỏ đang sai vị trí — bấm vào mảnh đỏ để gỡ ra và xếp lại!</div>`;
+      }
+    }
+
+    function computeWordDiff(expectedStr, userStr) {
+      const A = tokenizeWords(expectedStr);
+      const B = tokenizeWords(userStr);
+      const m = A.length, n = B.length;
+      const dp = Array.from({ length: m + 1 }, () => new Array(n + 1).fill(0));
+      for (let i = m - 1; i >= 0; i--) {
+        for (let j = n - 1; j >= 0; j--) {
+          if (A[i].norm === B[j].norm) dp[i][j] = 1 + dp[i + 1][j + 1];
+          else dp[i][j] = Math.max(dp[i + 1][j], dp[i][j + 1]);
+        }
+      }
+      const ops = [];
+      let i = 0, j = 0, matched = 0;
+      while (i < m && j < n) {
+        if (A[i].norm === B[j].norm) { ops.push({ type: 'ok', text: A[i].raw }); matched++; i++; j++; }
+        else if (dp[i + 1][j] >= dp[i][j + 1]) { ops.push({ type: 'miss', text: A[i].raw }); i++; }
+        else { ops.push({ type: 'del', text: B[j].raw }); j++; }
+      }
+      while (i < m) { ops.push({ type: 'miss', text: A[i].raw }); i++; }
+      while (j < n) { ops.push({ type: 'del', text: B[j].raw }); j++; }
+      const extra = ops.filter(o => o.type === 'del').length;
+      const pct = m === 0 ? 100 : Math.max(0, Math.round(((matched - extra * 0.5) / m) * 100));
+      const perfect = (matched === m && extra === 0);
+      return { ops, matched, total: m, extra, pct, perfect };
+    }
+
+    function checkTyping() {
+      const c = CONCEPTS[cIndex];
+      const fb = document.getElementById('learnFeedback');
+
+      if (learnMode === 'cloze') {
+        let ok = 0;
+        const total = c.keywords.length;
+        let details = [];
+        c.keywords.forEach((kw, idx) => {
+          const inp = document.getElementById('cloze_' + idx);
+          if (!inp) return;
+          const uNorm = tokenizeWords(inp.value).map(x => x.norm).join(' ');
+          const aNorm = tokenizeWords(kw).map(x => x.norm).join(' ');
+          inp.classList.remove('ok', 'bad');
+          if (uNorm === aNorm) { inp.classList.add('ok'); ok++; }
+          else { inp.classList.add('bad'); details.push(`Ô (${idx + 1}): đáp án chuẩn là <strong>"${escapeHtml(kw)}"</strong>`); }
+        });
+        if (ok === total) {
+          playTone('win');
+          fireConfetti();
+          addReward(25, null);
+          fb.innerHTML = `
+            <div class="explain-box ok">
+              <strong>🎉 Chuẩn 100% tất cả ${total}/${total} từ khóa & điều luật!</strong>
+              <div class="btn-row" style="margin-top:8px;">
+                <button type="button" class="btn btn-ok btn-sm" onclick="setLearnMode('first')">➡️ Lên mức Chữ cái đầu</button>
+                <button type="button" class="btn btn-primary btn-sm" onclick="setLearnMode('blank')">🔥 Thử Gõ trắng 100%</button>
+              </div>
+            </div>`;
+        } else {
+          playTone('err');
+          breakCombo();
+          fb.innerHTML = `<div class="explain-box bad"><strong>⚠️ Đúng ${ok}/${total} ô từ khóa.</strong><br/>${details.join('<br/>')}</div>`;
+        }
+        return;
+      }
+
+      const inputEl = document.getElementById('essayInput');
+      const userText = inputEl ? inputEl.value.trim() : '';
+      if (!userText) { showToast('Hãy gõ câu trả lời vào ô trước khi chấm nhé!'); return; }
+
+      const res = computeWordDiff(c.exact, userText);
+      const renderedDiff = res.ops.map(o => {
+        if (o.type === 'ok') return `<span class="w-ok">${escapeHtml(o.text)}</span>`;
+        if (o.type === 'del') return `<span class="w-del">${escapeHtml(o.text)}</span>`;
+        return `<span class="w-miss">[thiếu: ${escapeHtml(o.text)}]</span>`;
+      }).join(' ');
+
+      if (res.perfect) {
+        playTone('win');
+        fireConfetti();
+        const isBlank = (learnMode === 'blank');
+        addReward(isBlank ? 50 : 35, isBlank ? c.id : null);
+        renderLearn();
+        const inpAfter = document.getElementById('essayInput');
+        if (inpAfter) inpAfter.value = userText;
+        document.getElementById('learnFeedback').innerHTML = `
+          <div class="explain-box ok">
+            <strong>🏆 ĐỈNH CAO! ĐÚNG 100% TỪNG CHỮ (${res.matched}/${res.total} từ)!</strong>
+            ${isBlank
+              ? '<br/>✅ Đã đánh dấu <strong>Thuộc chuẩn 100%</strong> cho khái niệm này!'
+              : '<div class="btn-row" style="margin-top:8px;"><button type="button" class="btn btn-primary btn-sm" onclick="setLearnMode(\'blank\')">🔥 Nâng lên Gõ trắng 100% để chốt huy hiệu!</button></div>'}
+          </div>
+          <div class="diff-box">${renderedDiff}</div>
+        `;
+      } else {
+        playTone('err');
+        breakCombo();
+        fb.innerHTML = `
+          <div class="explain-box bad">
+            <strong>📊 Độ chính xác: ${res.pct}%</strong> (Đúng ${res.matched}/${res.total} từ${res.extra > 0 ? `, thừa/sai ${res.extra} từ` : ''}).<br/>
+            <span style="font-size:13px;">🟢 Xanh = Đúng | 🔴 Đỏ gạch = Gõ sai/thừa | 🟡 Vàng = Bị thiếu</span>
+          </div>
+          <div class="diff-box">${renderedDiff}</div>
+        `;
+      }
+    }
+
+    function toggleAnswerPeek() {
+      const c = CONCEPTS[cIndex];
+      document.getElementById('learnFeedback').innerHTML = `<div class="explain-box" id="peekBox"><strong>👁️ Đáp án nguyên văn (tự ẩn sau 4 giây):</strong><br/>${escapeHtml(c.exact)}</div>`;
+      clearTimeout(peekTimeout);
+      peekTimeout = setTimeout(() => { const box = document.getElementById('peekBox'); if (box) box.remove(); }, 4000);
+    }
+
+    function resetLearn() {
+      if (learnMode === 'builder') { bSelected = []; bChecked = false; }
+      renderLearn();
+    }
+
+    function nextConcept() {
+      cIndex = (cIndex + 1) % CONCEPTS.length;
+      initBuilderState();
+      renderLearn();
+    }
+
+    // =========================================================================
+    // TAB 2: SƠ ĐỒ BỘ MÁY NHÀ NƯỚC
+    // =========================================================================
+    let diagMode = 'organs';
+    let diagSlots = {};
+    let diagSelectedSlot = null;
+    let diagPoolItems = [];
+    let diagChecked = false;
+
+    function setDiagramMode(mode) {
+      diagMode = mode;
+      document.getElementById('diagMode1').classList.toggle('active', mode === 'organs');
+      document.getElementById('diagMode2').classList.toggle('active', mode === 'systems');
+      document.getElementById('diagMode3').classList.toggle('active', mode === 'institutions');
+      initDiagramRound();
+    }
+    function initDiagramRound() {
+      diagSlots = {}; diagSelectedSlot = null; diagChecked = false;
+      if (diagMode === 'organs') diagPoolItems = shuffle(ORG_BRANCHES.flatMap(b => b.organs));
+      else if (diagMode === 'systems') diagPoolItems = shuffle(ORG_BRANCHES.map(b => b.system));
+      else diagPoolItems = shuffle(INSTITUTIONS.map(x => x.name));
+      renderDiagram();
+    }
+    function selectDiagSlot(key) {
+      if (diagSlots[key]) delete diagSlots[key];
+      diagSelectedSlot = key; diagChecked = false; renderDiagram();
+    }
+    function pickDiagPoolItem(text) {
+      let target = diagSelectedSlot;
+      const allKeys = getDiagramExpectedMap();
+      if (!target || diagSlots[target]) target = Object.keys(allKeys).find(k => !diagSlots[k]);
+      if (!target) { showToast('Tất cả các ô đã được điền! Hãy bấm Chấm sơ đồ.'); return; }
+      diagSlots[target] = text;
+      playTone('tap');
+      diagSelectedSlot = Object.keys(allKeys).find(k => !diagSlots[k]) || null;
+      diagChecked = false; renderDiagram();
+    }
+    function getDiagramExpectedMap() {
+      const map = {};
+      if (diagMode === 'organs') ORG_BRANCHES.forEach((b, bi) => b.organs.forEach((o, oi) => { map[`o_${bi}_${oi}`] = o; }));
+      else if (diagMode === 'systems') ORG_BRANCHES.forEach((b, bi) => { map[`s_${bi}`] = b.system; });
+      else INSTITUTIONS.forEach((inst, i) => { map[`i_${i}`] = inst.name; });
+      return map;
+    }
+    function renderDiagram() {
+      const board = document.getElementById('diagramBoard');
+      const expected = getDiagramExpectedMap();
+      if (diagMode === 'organs' || diagMode === 'systems') {
+        let colsHtml = ORG_BRANCHES.map((b, bi) => {
+          let headHtml = '';
+          if (diagMode === 'systems') {
+            const k = `s_${bi}`, val = diagSlots[k];
+            let cls = 'org-head slot-mode';
+            if (diagSelectedSlot === k) cls += ' selected';
+            if (val) cls += ' filled';
+            if (diagChecked && val) cls += (val === expected[k] ? ' ok' : ' bad');
+            headHtml = `<div class="${cls}" onclick="selectDiagSlot('${k}')">${val ? escapeHtml(val) : '👆 Chọn tên Hệ thống #' + (bi + 1)}</div>`;
+          } else {
+            headHtml = `<div class="org-head">${escapeHtml(b.system)}${b.note ? '<br/><small style="font-weight:400;opacity:0.88;">' + escapeHtml(b.note) + '</small>' : ''}</div>`;
+          }
+          let organsHtml = b.organs.map((o, oi) => {
+            if (diagMode === 'systems') return `<div class="org-slot filled" style="cursor:default;">${escapeHtml(o)}</div>`;
+            const k = `o_${bi}_${oi}`, val = diagSlots[k];
+            let cls = 'org-slot';
+            if (diagSelectedSlot === k) cls += ' selected';
+            if (val) cls += ' filled';
+            if (diagChecked && val) cls += (val === expected[k] ? ' ok' : ' bad');
+            const placeholder = b.organs.length === 1 ? '👆 Bấm chọn cơ quan' : (oi === 0 ? '👆 Cơ quan cấp trên / TW' : '👆 Cơ quan cấp dưới / ĐP');
+            return `<div class="${cls}" onclick="selectDiagSlot('${k}')">${val ? escapeHtml(val) : placeholder}</div>`;
+          }).join('');
+          return `<div class="org-col">${headHtml}${organsHtml}</div>`;
+        }).join('');
+        board.innerHTML = `<div class="org-root">HỆ THỐNG CÁC CƠ QUAN TRONG BỘ MÁY NHÀ NƯỚC CỘNG HOÀ XÃ HỘI CHỦ NGHĨA VIỆT NAM</div><div class="org-grid">${colsHtml}</div>`;
+      } else {
+        board.innerHTML = INSTITUTIONS.map((inst, i) => {
+          const k = `i_${i}`, val = diagSlots[k];
+          let cls = 'org-slot';
+          if (diagSelectedSlot === k) cls += ' selected';
+          if (val) cls += ' filled';
+          if (diagChecked && val) cls += (val === expected[k] ? ' ok' : ' bad');
+          return `<div style="display:grid;grid-template-columns:160px 1fr;gap:10px;align-items:center;margin-bottom:10px;background:#FAF7F2;padding:10px;border-radius:12px;border:1px solid var(--border);"><div class="${cls}" style="min-height:46px;" onclick="selectDiagSlot('${k}')">${val ? escapeHtml(val) : '👆 Chọn thiết chế'}</div><div style="font-size:14px;">${escapeHtml(inst.desc)}</div></div>`;
+        }).join('');
+      }
+      const usedVals = Object.values(diagSlots);
+      document.getElementById('diagramPool').innerHTML = diagPoolItems.map(item => {
+        const used = usedVals.includes(item);
+        return `<button type="button" class="chunk-btn${used ? ' used' : ''}" onclick="pickDiagPoolItem(${JSON.stringify(item).replace(/"/g, '&quot;')})">${escapeHtml(item)}</button>`;
+      }).join('');
+      if (!diagChecked) document.getElementById('diagramFeedback').innerHTML = '';
+    }
+    function checkDiagram() {
+      const expected = getDiagramExpectedMap();
+      const keys = Object.keys(expected);
+      const filledCount = keys.filter(k => diagSlots[k]).length;
+      if (filledCount < keys.length) { showToast(`Bạn mới điền ${filledCount}/${keys.length} ô. Hãy điền hết rồi chấm nhé!`); return; }
+      diagChecked = true; renderDiagram();
+      let ok = 0; keys.forEach(k => { if (diagSlots[k] === expected[k]) ok++; });
+      const fb = document.getElementById('diagramFeedback');
+      if (ok === keys.length) {
+        playTone('win'); fireConfetti(); addReward(35, null);
+        fb.innerHTML = `<div class="explain-box ok"><strong>🎉 Xuất sắc! Bạn đã thuộc làu 100% sơ đồ Bộ máy Nhà nước (${ok}/${keys.length} ô đúng)!</strong></div>`;
+      } else {
+        playTone('err'); breakCombo();
+        fb.innerHTML = `<div class="explain-box bad"><strong>⚠️ Đúng ${ok}/${keys.length} ô.</strong> Bấm trực tiếp vào các ô màu đỏ để gỡ ra và xếp lại cho chuẩn nhé!</div>`;
+      }
+    }
+    function showDiagramSolution() {
+      diagSlots = Object.assign({}, getDiagramExpectedMap());
+      diagChecked = true; renderDiagram();
+      document.getElementById('diagramFeedback').innerHTML = `<div class="explain-box"><strong>👁️ Đây là sơ đồ chuẩn theo hình bạn gửi kèm.</strong> Hãy nhẩm lại 1 lượt rồi bấm <strong>🔄 Xếp lại</strong> để tự kiểm tra!</div>`;
+    }
+    function resetDiagram() { initDiagramRound(); }
+
+    // =========================================================================
+    // TAB 3: BÀI TẬP & THI THỬ
+    // =========================================================================
+    const QUIZ_CATS = [
+      { id: 'all', label: '🎲 Thi thử tổng hợp (20 câu)' },
+      { id: 'wrong', label: '📌 Kho Ôn Câu Sai' },
+      { id: 'p1', label: 'Câu 1–3: Nhà nước & Hình thức' },
+      { id: 'p2', label: 'Câu 4: Bộ máy & Sơ đồ' },
+      { id: 'p3', label: 'Câu 5–6 & Bài Tập Về Nhà' },
+      { id: 'p4', label: 'Câu 7: Tham nhũng & Điều luật' },
+      { id: 'p5', label: 'Câu 8: Quyền con người' }
+    ];
+    let activeQuizCat = 'p3', quizList = [], quizIdx = 0, quizAnswered = false, quizScore = 0, quizTimerInt = null, quizTimeLeft = 0;
+
+    function renderQuizCategoryRow() {
+      document.getElementById('quizCategoryRow').innerHTML = QUIZ_CATS.map(c => {
+        const extra = c.id === 'wrong' ? ` (${state.wrongIds.length})` : '';
+        return `<button type="button" class="chip${activeQuizCat === c.id ? ' active' : ''}" onclick="startQuiz('${c.id}')">${escapeHtml(c.label + extra)}</button>`;
+      }).join('');
+      if (quizList.length === 0) startQuiz(activeQuizCat);
+    }
+    function startQuiz(catId) {
+      activeQuizCat = catId; stopQuizTimer();
+      if (catId === 'all') quizList = shuffle(QUIZ_BANK).slice(0, 20);
+      else if (catId === 'wrong') quizList = QUIZ_BANK.filter(q => state.wrongIds.includes(q.id));
+      else quizList = QUIZ_BANK.filter(q => q.cat === catId);
+      quizIdx = 0; quizScore = 0; quizAnswered = false;
+      document.querySelectorAll('#quizCategoryRow .chip').forEach((btn, i) => btn.classList.toggle('active', QUIZ_CATS[i].id === catId));
+      renderQuizQuestion();
+    }
+    function stopQuizTimer() {
+      if (quizTimerInt) { clearInterval(quizTimerInt); quizTimerInt = null; }
+      const tb = document.getElementById('timerBadge');
+      if (tb) tb.style.display = 'none';
+    }
+    function startQuizTimer() {
+      stopQuizTimer();
+      if (!state.settings.timer || state.settings.timer <= 0) return;
+      quizTimeLeft = state.settings.timer;
+      const tb = document.getElementById('timerBadge');
+      tb.style.display = 'inline-block'; tb.className = 'timer-badge'; tb.textContent = `⏱️ ${quizTimeLeft}s`;
+      quizTimerInt = setInterval(() => {
+        quizTimeLeft--; tb.textContent = `⏱️ ${quizTimeLeft}s`;
+        if (quizTimeLeft <= 8) tb.classList.add('urgent');
+        if (quizTimeLeft <= 0) { stopQuizTimer(); if (!quizAnswered) answerQuiz(-1); }
+      }, 1000);
+    }
+    function renderQuizQuestion() {
+      const body = document.getElementById('quizBody');
+      if (quizList.length === 0) {
+        stopQuizTimer(); document.getElementById('quizCounter').textContent = '0/0'; document.getElementById('quizProgress').style.width = '100%';
+        body.innerHTML = `<div class="explain-box ok"><strong>🎉 Kho Ôn Câu Sai đang trống!</strong> Bạn chưa có câu sai nào. Chọn phần khác hoặc bấm <strong>🎲 Thi thử tổng hợp</strong> nhé!</div>`;
+        return;
+      }
+      if (quizIdx >= quizList.length) {
+        stopQuizTimer(); document.getElementById('quizCounter').textContent = `Hoàn thành ${quizList.length}/${quizList.length}`; document.getElementById('quizProgress').style.width = '100%';
+        const pct = Math.round((quizScore / quizList.length) * 100);
+        if (pct >= 80) { playTone('win'); fireConfetti(); }
+        body.innerHTML = `<div style="text-align:center;padding:18px 8px;"><div style="font-size:44px;margin-bottom:8px;">${pct >= 80 ? '🏆' : '💪'}</div><h3 style="margin:0 0 6px;color:var(--primary);">Kết quả: ${quizScore}/${quizList.length} câu đúng (${pct}%)</h3><p style="color:var(--muted);margin:0 0 16px;">${pct === 100 ? 'Tuyệt đối! Sẵn sàng vào phòng thi rồi!' : 'Các câu sai đã tự động lưu vào Kho Ôn Câu Sai.'}</p><div class="btn-row" style="justify-content:center;"><button type="button" class="btn btn-primary" onclick="startQuiz('${activeQuizCat}')">🔄 Làm lại phần này</button>${state.wrongIds.length > 0 ? `<button type="button" class="btn btn-gold" onclick="startQuiz('wrong')">📌 Ôn ${state.wrongIds.length} câu sai ngay</button>` : ''}</div></div>`;
+        return;
+      }
+      const q = quizList[quizIdx]; quizAnswered = false;
+      document.getElementById('quizCounter').textContent = `Câu ${quizIdx + 1}/${quizList.length}`;
+      document.getElementById('quizProgress').style.width = `${Math.round((quizIdx / quizList.length) * 100)}%`;
+      const letters = ['A', 'B', 'C', 'D'];
+      body.innerHTML = `<div style="font-size:16px;font-weight:700;margin-bottom:14px;line-height:1.55;">${escapeHtml(q.q)}</div><div>${q.opts.map((opt, idx) => `<button type="button" class="quiz-option" id="qopt_${idx}" onclick="answerQuiz(${idx})"><span class="opt-key">${letters[idx]}</span><span>${escapeHtml(opt)}</span></button>`).join('')}</div><div id="quizExplain"></div><div class="btn-row" id="quizNavRow" style="display:none;"><button type="button" class="btn btn-outline" onclick="retryCurrentQuiz()">🔄 Làm lại câu này</button><button type="button" class="btn btn-primary" onclick="nextQuizQuestion()">Câu tiếp theo ➡️</button></div>`;
+      startQuizTimer();
+    }
+    function answerQuiz(choiceIdx) {
+      if (quizAnswered) return;
+      quizAnswered = true; stopQuizTimer();
+      const q = quizList[quizIdx], isOk = (choiceIdx === q.ans);
+      q.opts.forEach((_, idx) => {
+        const btn = document.getElementById('qopt_' + idx); if (!btn) return;
+        btn.disabled = true;
+        if (idx === q.ans) btn.classList.add('correct');
+        else if (idx === choiceIdx) btn.classList.add('wrong');
+      });
+      const expEl = document.getElementById('quizExplain');
+      if (isOk) {
+        quizScore++; playTone('ok'); addReward(15, null);
+        const wi = state.wrongIds.indexOf(q.id);
+        if (wi !== -1) { state.wrongIds.splice(wi, 1); saveState(); renderQuizCategoryRow(); }
+        expEl.innerHTML = `<div class="explain-box ok"><strong>✅ Chính xác!</strong> ${escapeHtml(q.exp)}</div>`;
+        if (state.settings.autoNext) setTimeout(() => nextQuizQuestion(), 1100);
+      } else {
+        playTone('err'); breakCombo();
+        if (!state.wrongIds.includes(q.id)) { state.wrongIds.push(q.id); saveState(); renderQuizCategoryRow(); }
+        expEl.innerHTML = `<div class="explain-box bad"><strong>${choiceIdx === -1 ? '⏱️ Hết giờ!' : '❌ Chưa chính xác!'}</strong> ${escapeHtml(q.exp)}</div>`;
+      }
+      document.getElementById('quizNavRow').style.display = 'flex';
+    }
+    function retryCurrentQuiz() { renderQuizQuestion(); }
+    function nextQuizQuestion() { quizIdx++; renderQuizQuestion(); }
+
+    // =========================================================================
+    // TAB 4: SỔ TAY NHẨM THUỘC
+    // =========================================================================
+    let handbookHidden = false;
+    function toggleHandbookHide() {
+      handbookHidden = !handbookHidden;
+      const btn = document.getElementById('toggleHideBtn'), box = document.getElementById('handbookContent');
+      btn.textContent = handbookHidden ? '👁️ Hiện toàn bộ từ khóa' : '🙈 Che từ khóa';
+      box.classList.toggle('hide-kw', handbookHidden);
+      box.querySelectorAll('.kw').forEach(el => el.classList.remove('revealed'));
+    }
+    function renderHandbook() {
+      const box = document.getElementById('handbookContent');
+      if (box.dataset.loaded === '1') return;
+      box.dataset.loaded = '1';
+      box.innerHTML = `
+        <div class="handbook-item">
+          <h3>Câu 1: Khái niệm & 5 Đặc trưng cơ bản của Nhà nước (Mẹo: Q-L-C-P-T)</h3>
+          <p><strong>Khái niệm:</strong> Nhà nước là một <span class="kw">tổ chức đặc biệt của quyền lực chính trị</span>, một bộ máy chuyên làm nhiệm vụ <span class="kw">cưỡng chế</span> và thực hiện chức năng <span class="kw">quản lý đặc biệt</span> nhằm <span class="kw">duy trì trật tự xã hội</span>, thực hiện mục đích <span class="kw">bảo vệ địa vị của giai cấp thống trị</span> trong xã hội.</p>
+          <ol style="margin:6px 0;padding-left:20px;font-size:14px;">
+            <li><strong>Q — Quyền lực công cộng:</strong> đại diện cho xã hội thực hiện <span class="kw">quyền lực công cộng</span> có khả năng áp đặt chung (VD: cưỡng chế thi hành án, phong tỏa tài khoản).</li>
+            <li><strong>L — Lãnh thổ:</strong> thực hiện <span class="kw">phân chia cư dân theo lãnh thổ</span> để quản lý (VD: công dân ở TP. Cần Thơ bất kể Kinh, Khmer, Hoa).</li>
+            <li><strong>C — Chủ quyền:</strong> có <span class="kw">chủ quyền quốc gia</span> (VD: ban hành Hiến pháp, gia nhập LHQ, WTO).</li>
+            <li><strong>P — Pháp luật:</strong> <span class="kw">ban hành pháp luật</span> để quản lý xã hội (VD: Luật Trật tự ATGT đường bộ đội mũ bảo hiểm).</li>
+            <li><strong>T — Thuế:</strong> thực hiện các <span class="kw">khoản thuế bắt buộc</span> (VD: thuế GTGT, TNCN, TNDN để chi ngân sách).</li>
+          </ol>
+        </div>
+        <div class="handbook-item">
+          <h3>Câu 2: Chức năng của Nhà nước (Đối nội & Đối ngoại)</h3>
+          <p><strong>Khái niệm:</strong> Theo <span class="kw">Từ điển Luật học</span>, chức năng của nhà nước là “<span class="kw">phương hướng hoạt động chủ yếu</span> của nhà nước thể hiện <span class="kw">bản chất, vai trò sứ mệnh xã hội và mục tiêu</span> của nhà nước”.</p>
+          <ul style="margin:6px 0;padding-left:20px;font-size:14px;">
+            <li><strong>Đối nội:</strong> giải quyết vấn đề trong <span class="kw">nội bộ đất nước</span> (chính trị, kinh tế, văn hóa, giáo dục, KHCN...) & quan hệ giữa Nhà nước với công dân, cá nhân, tổ chức trong lãnh thổ.</li>
+            <li><strong>Đối ngoại:</strong> quan hệ với chủ thể <span class="kw">ngoài phạm vi tác động</span> (quốc gia, dân tộc khác, tổ chức quốc tế & khu vực) nhằm bảo đảm an toàn lãnh thổ, chống xâm lấn, <span class="kw">thiết lập bang giao</span>, hợp tác cùng phát triển.</li>
+          </ul>
+        </div>
+        <div class="handbook-item">
+          <h3>Câu 3: Hình thức Nhà nước & Hình thức NN CHXHCN Việt Nam</h3>
+          <p><strong>Khái niệm:</strong> Chỉ <span class="kw">cách thức tổ chức các cơ quan Nhà nước</span> và <span class="kw">phương pháp thực thi quyền lực Nhà nước</span>, thể hiện ở 3 khía cạnh: <span class="kw">hình thức chính thể</span>, <span class="kw">hình thức cấu trúc</span> và <span class="kw">chế độ chính trị</span>.</p>
+          <ul style="margin:6px 0;padding-left:20px;font-size:14px;">
+            <li><strong>Hình thức chính thể:</strong> <span class="kw">Cộng hòa đại nghị</span> (Quốc hội là cơ quan đại biểu cao nhất của Nhân dân, cơ quan quyền lực NN cao nhất).</li>
+            <li><strong>Hình thức cấu trúc:</strong> <span class="kw">Nhà nước đơn nhất</span> (Một bản Hiến pháp, một hệ thống pháp luật, một hệ thống cơ quan NN thống nhất).</li>
+            <li><strong>Chế độ chính trị:</strong> <span class="kw">Dân chủ xã hội chủ nghĩa</span>, đặt dưới sự lãnh đạo toàn diện của Đảng Cộng sản Việt Nam (theo <span class="kw">Điều 4 Hiến pháp 2013</span>).</li>
+          </ul>
+        </div>
+        <div class="handbook-item">
+          <h3>Câu 4: Bộ máy Nhà nước & Sơ đồ 5 Hệ thống (Quyền - Nguyên - Quản - Xét - Kiểm)</h3>
+          <p><strong>Khái niệm:</strong> Là <span class="kw">tổng thể các cơ quan nhà nước từ trung ương đến địa phương</span> hợp thành hệ thống tổ chức, hoạt động theo <span class="kw">nguyên tắc thống nhất</span>, tạo thành <span class="kw">cơ chế đồng bộ</span> nhằm thực hiện nhiệm vụ, chức năng của nhà nước.</p>
+          <table class="handbook-table">
+            <thead><tr><th>5 Hệ thống trong Sơ đồ</th><th>Cơ quan trực thuộc (theo hình gửi kèm)</th></tr></thead>
+            <tbody>
+              <tr><td><strong>1. Hệ thống cơ quan quyền lực Nhà nước</strong></td><td>TW: <span class="kw">Quốc hội</span> | ĐP: <span class="kw">HĐND các cấp</span></td></tr>
+              <tr><td><strong>2. Nguyên thủ quốc gia</strong></td><td><span class="kw">Chủ tịch nước</span></td></tr>
+              <tr><td><strong>3. Hệ thống các cơ quan quản lý Nhà nước (hành chính)</strong></td><td>TW: <span class="kw">Chính phủ</span> | ĐP: <span class="kw">UBND (Sở, Phòng ban)</span></td></tr>
+              <tr><td><strong>4. Hệ thống cơ quan xét xử</strong></td><td><span class="kw">TAND (tối cao, tỉnh, khu vực)</span> & <span class="kw">TAQS (Trung ương, quân khu, khu vực)</span></td></tr>
+              <tr><td><strong>5. Hệ thống cơ quan kiểm soát</strong></td><td><span class="kw">VKSND (tối cao, tỉnh, khu vực)</span> & <span class="kw">VKSQK (Trung ương, quân khu, khu vực)</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="handbook-item">
+          <h3>Câu 5 & Câu 6 + Lời giải chuẩn Bài Tập Về Nhà</h3>
+          <p><strong>1. Cơ cấu Quy phạm pháp luật (Bài tập về nhà - Câu 1):</strong></p>
+          <ul style="margin:6px 0;padding-left:20px;font-size:14px;">
+            <li><strong>Câu 1a (Quảng cáo gian dối):</strong> <span class="kw">Giả định</span> = "Người nào quảng cáo gian dối... chưa được xóa án tích mà còn vi phạm"; <span class="kw">Quy định</span> = ẩn; <span class="kw">Chế tài</span> = "thì bị phạt tiền từ 10.000.000 đồng đến 100.000.000 đồng hoặc phạt cải tạo không giam giữ đến 03 năm".</li>
+            <li><strong>Câu 1b (Cơ sở trợ giúp BLGĐ):</strong> <span class="kw">Giả định</span> = "Người đứng đầu cơ sở trợ giúp phòng, chống bạo lực gia đình... trường hợp người được chăm sóc, điều trị có dấu hiệu bị BLGĐ"; <span class="kw">Quy định</span> = "có trách nhiệm thông báo cho Công an xã nơi đặt cơ sở... để bảo vệ, xử lý theo quy định của pháp luật"; <span class="kw">Chế tài</span> = không có.</li>
+            <li><strong>Câu 1c (Người giám hộ có hành vi BLGĐ):</strong> <span class="kw">Giả định</span> = "Người có hành vi bạo lực gia đình là người giám hộ hoặc người đại diện theo pháp luật của người bị BLGĐ (đối với vụ việc BLGĐ do mình thực hiện)"; <span class="kw">Quy định</span> = "thì không được thực hiện quyền của người giám hộ, người đại diện theo pháp luật quy định của Luật này"; <span class="kw">Chế tài</span> = không có.</li>
+          </ul>
+          <p style="margin-top:10px;"><strong>2. Phân tích Cấu thành vi phạm pháp luật (Câu 2: Nguyễn Chí C):</strong></p>
+          <ul style="margin:6px 0;padding-left:20px;font-size:14px;">
+            <li><strong>Chủ thể:</strong> Cá nhân <span class="kw">Nguyễn Chí C</span> (sinh 11/7/1991 — 32 tuổi; nhận thức & sức khỏe bình thường) => <span class="kw">Có năng lực trách nhiệm pháp lý</span>.</li>
+            <li><strong>Khách thể:</strong> <span class="kw">Quyền sở hữu tài sản hợp pháp</span> của anh Phạm Thanh T đang được pháp luật bảo vệ bị xâm phạm.</li>
+            <li><strong>Mặt chủ quan:</strong> <span class="kw">Lỗi cố ý trực tiếp</span>; Động cơ vụ lợi; Mục đích chiếm đoạt tài sản.</li>
+            <li><strong>Mặt khách quan:</strong> Hành vi dùng búa tạ đập bể tủ lấy 20 lắc + 15 dây chuyền mạ vàng; Hậu quả thiệt hại <span class="kw">7.276.327 đồng</span> và bể 01 tủ; Mối quan hệ nhân quả trực tiếp; Lúc <span class="kw">21h04 ngày 26/7/2023</span> tại Khóm 3, TT Năm Căn; Công cụ <span class="kw">búa tạ 34cm</span>, phương tiện <span class="kw">xe Airblade 81D1-011....</span></li>
+          </ul>
+        </div>
+        <div class="handbook-item">
+          <h3>Câu 7: Hành vi Tham nhũng & Bảng Điều luật ⭐</h3>
+          <p><strong>Khái niệm:</strong> Tham nhũng là hành vi của <span class="kw">người có chức vụ, quyền hạn</span> đã <span class="kw">lợi dụng chức vụ, quyền hạn đó vì vụ lợi</span> (<span class="kw">khoản 1 điều 3 luật Phòng chống tham nhũng 2018, sửa đổi bổ sung 2025</span>).</p>
+          <table class="handbook-table">
+            <thead><tr><th>Đặc điểm</th><th>Trực tiếp</th><th>Liên quan</th></tr></thead>
+            <tbody>
+              <tr><td>Là hành vi của người có chức vụ quyền hạn</td><td><span class="kw">Khoản 1 Điều 3</span></td><td><span class="kw">Khoản 2 Điều 3</span></td></tr>
+              <tr><td>Là hành vi lợi dụng chức vụ vì vụ lợi</td><td><span class="kw">Khoản 1 Điều 3</span></td><td><span class="kw">Điều 2 (Khoản 1 và Khoản 2)</span></td></tr>
+              <tr><td>Động cơ là vì vụ lợi</td><td><span class="kw">Khoản 1 Điều 3</span></td><td><span class="kw">Khoản Điều 3</span> (K7 Đ3)</td></tr>
+            </tbody>
+          </table>
+          <p style="margin-top:8px;font-size:14px;"><strong>3 hành vi khu vực NGOÀI Nhà nước:</strong> (1) <span class="kw">Tham ô tài sản</span>; (2) <span class="kw">Nhận hối lộ</span>; (3) <span class="kw">Đưa hối lộ, môi giới hối lộ để giải quyết công việc của doanh nghiệp, tổ chức mình vì vụ lợi</span>. (Khu vực TRONG Nhà nước có <span class="kw">12 hành vi</span>).</p>
+        </div>
+        <div class="handbook-item">
+          <h3>Câu 8: Quyền con người (4 Tính chất & 3 Cấp độ nghĩa vụ)</h3>
+          <p style="font-size:14px;"><strong>4 Tính chất (Phổ - Chuyển - Chia - Liên):</strong> Phổ quát (<span class="kw">bẩm sinh</span>, mọi người); Không thể chuyển nhượng (<span class="kw">không tước bỏ/từ bỏ</span>, trừ thủ tục luật định); Không thể phân chia (<span class="kw">tầm quan trọng như nhau</span>); Liên hệ & phụ thuộc (<span class="kw">thúc đẩy</span> / <span class="kw">ảnh hưởng tiêu cực</span>).</p>
+          <p style="font-size:14px;"><strong>3 Cấp độ nghĩa vụ (Tôn - Bảo - Thực):</strong> Tôn trọng (<span class="kw">tự kiềm chế</span> — cả 2 chủ thể bắt buộc); Bảo vệ (<span class="kw">phòng ngừa, ngăn chặn, xử lý bên thứ ba</span> — cả 2 chủ thể bắt buộc); Thực hiện (<span class="kw">chủ động biện pháp tích cực</span> — Nhà nước bắt buộc [QĐ 1309/QĐ-TTg], Phi Nhà nước <span class="kw">KHÔNG bắt buộc / tự nguyện</span>).</p>
+        </div>
+      `;
+      box.addEventListener('click', e => { if (handbookHidden && e.target.classList.contains('kw')) e.target.classList.toggle('revealed'); });
+    }
+
+    detectInAppBrowser();
+    updateHeaderStats();
+    updateSoundQuickBtn();
+    initBuilderState();
+    renderLearn();
+    initDiagramRound();
+
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => { navigator.serviceWorker.register('./sw.js').catch(() => {}); });
+    }
+  </script>
+</body>
+</html>
